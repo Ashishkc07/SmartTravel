@@ -17,6 +17,26 @@ app.get(['/', '/index.html'], (_req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+app.get(['/services', '/services.html'], (_req, res) => {
+  res.sendFile(path.join(__dirname, 'services.html'));
+});
+
+app.get(['/rates', '/rates.html'], (_req, res) => {
+  res.sendFile(path.join(__dirname, 'rates.html'));
+});
+
+app.get(['/about', '/about.html'], (_req, res) => {
+  res.sendFile(path.join(__dirname, 'about.html'));
+});
+
+app.get(['/team', '/team.html'], (_req, res) => {
+  res.sendFile(path.join(__dirname, 'team.html'));
+});
+
+app.get(['/contact', '/contact.html'], (_req, res) => {
+  res.sendFile(path.join(__dirname, 'contact.html'));
+});
+
 app.get(['/immigration', '/immigration.html'], (_req, res) => {
   res.sendFile(path.join(__dirname, 'immigration.html'));
 });
