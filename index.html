@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261209b">
   <link rel="stylesheet" href="css/immigration-promo.css">
 </head>
 <body>
@@ -126,7 +126,7 @@
             </div>
           </div>
 
-          <form class="flight-form" id="flightInquiryForm">
+          <form class="flight-form" id="flightInquiryForm" action="javascript:void(0)" onsubmit="event.preventDefault();">
             <input type="hidden" id="flightTripType" name="tripType" value="Round-trip">
 
             <div class="flight-route-row">
@@ -189,8 +189,12 @@
             </div>
 
             <div class="formstatus" id="flightFormStatus" role="status" aria-live="polite">
-              <div>Your flight inquiry is ready for WhatsApp. If it did not open automatically, tap below:</div>
-              <a class="whatsapp-link" id="flightWhatsappFallback" href="https://wa.me/351920100670" target="_blank" rel="noopener">Open Flight Inquiry in WhatsApp ↗</a>
+              <div class="formstatus-title">Your flight inquiry is ready to send on WhatsApp:</div>
+              <pre class="formstatus-preview" id="flightSummaryPreview"></pre>
+              <div class="formstatus-actions">
+                <a class="btn btn-primary" id="flightWhatsappFallback" href="https://wa.me/351920100670" target="_blank" rel="noopener noreferrer">Open WhatsApp Now ↗</a>
+                <button class="btn btn-ghost-dark" id="copyFlightBtn" type="button">Copy Flight Details</button>
+              </div>
             </div>
           </form>
         </div>
@@ -366,6 +370,6 @@
     <button class="floating-action back-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
   </div>
 
-  <script src="js/script.js" defer></script>
+  <script src="js/script.js?v=20261209b" defer></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261209b">
 </head>
 <body>
   <div class="topbar">
@@ -109,7 +109,7 @@
           <div class="formbox">
             <h3>Quick WhatsApp Enquiry</h3>
             <p>Fill out your details and open your message directly in WhatsApp—automatically routed to the right desk.</p>
-            <form id="enquiryForm">
+            <form id="enquiryForm" action="javascript:void(0)" onsubmit="event.preventDefault();">
               <div class="formgrid">
                 <div class="field">
                   <label for="name">YOUR NAME</label>
@@ -213,6 +213,6 @@
     <button class="floating-action back-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
   </div>
 
-  <script src="js/script.js" defer></script>
+  <script src="js/script.js?v=20261209b" defer></script>
 </body>
 </html>

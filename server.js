@@ -9,9 +9,24 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
-app.use('/css', express.static(path.join(__dirname, 'css')));
-app.use('/js', express.static(path.join(__dirname, 'js')));
+const noCacheStaticOptions = {
+  etag: true,
+  lastModified: true,
+  setHeaders: (res) => {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  }
+};
+
+app.use('/css', express.static(path.join(__dirname, 'css'), noCacheStaticOptions));
+app.use('/js', express.static(path.join(__dirname, 'js'), noCacheStaticOptions));
 app.use('/assets', express.static(path.join(__dirname, 'assets')));
+
+app.use((req, res, next) => {
+  if (req.path === '/' || req.path.endsWith('.html') || !req.path.includes('.')) {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  }
+  next();
+});
 
 app.get(['/', '/index.html'], (_req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));

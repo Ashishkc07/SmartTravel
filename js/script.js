@@ -249,7 +249,10 @@
     const kidsAgesBox = document.getElementById('kidsAgesBox');
     const kidsAgesGrid = document.getElementById('flightKidsAgesGrid');
     const flightStatus = document.getElementById('flightFormStatus');
+    const flightSummaryPreview = document.getElementById('flightSummaryPreview');
     const flightFallback = document.getElementById('flightWhatsappFallback');
+    const copyFlightBtn = document.getElementById('copyFlightBtn');
+    let lastFlightMessage = '';
 
     const todayISO = new Date().toISOString().split('T')[0];
     if (departInput) departInput.min = todayISO;
@@ -356,6 +359,23 @@
       renderKidsAgeFields();
     }
 
+    if (copyFlightBtn) {
+      copyFlightBtn.addEventListener('click', async () => {
+        if (!lastFlightMessage) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(lastFlightMessage);
+            copyFlightBtn.textContent = 'Copied ✓';
+            setTimeout(() => {
+              copyFlightBtn.textContent = 'Copy Flight Details';
+            }, 2200);
+          }
+        } catch (_err) {
+          copyFlightBtn.textContent = 'Copy manually above';
+        }
+      });
+    }
+
     flightForm.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!flightForm.reportValidity()) return;
@@ -395,9 +415,14 @@
       lines.push(`Phone / WhatsApp: ${phone}`);
       if (notes) lines.push(`Preferences / Notes: ${notes}`);
 
-      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      lastFlightMessage = lines.join('\n');
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lastFlightMessage)}`;
+      if (flightSummaryPreview) flightSummaryPreview.textContent = lastFlightMessage;
       if (flightFallback) flightFallback.href = whatsappUrl;
-      if (flightStatus) flightStatus.classList.add('is-visible');
+      if (flightStatus) {
+        flightStatus.classList.add('is-visible');
+        flightStatus.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+      }
       openWhatsappLink(whatsappUrl);
     });
   }
