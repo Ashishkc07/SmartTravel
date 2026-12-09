@@ -10,11 +10,11 @@
       lightSurface: false,
       faces: {
         front: {
-          src: '/assets/aistudio/Ashish_Front_Design_34a49683.jpg',
+          src: 'assets/Ashish_Front_Design_34a49683.jpg',
           alt: 'AKS Visuals Visiting Card Front Design'
         },
         back: {
-          src: '/assets/aistudio/Ashish_Back_Design_c9914d1b.jpg',
+          src: 'assets/Ashish_Back_Design_c9914d1b.jpg',
           alt: 'AKS Visuals Visiting Card Back Design for Ashish Khatri KC'
         }
       }
@@ -25,7 +25,7 @@
       description:
         'Primary company logotype and emblem uniting bold navy letterforms, an ascending aircraft arc, and a custom globe symbol across web, signage, and stationery.',
       lightSurface: true,
-      src: '/assets/aistudio/Logo_without_background_copy_f20297df.jpg',
+      src: 'assets/Logo_without_background_copy_f20297df.jpg',
       alt: 'Smart Travel and Money Transfer official logo'
     },
     'logo-aks': {
@@ -34,7 +34,7 @@
       description:
         'Custom geometric monogram in obsidian black and warm gold paired with clean serif sub-branding for photography and videography production.',
       lightSurface: true,
-      src: '/assets/aistudio/Ashish_Logo_f32cf644.jpg',
+      src: 'assets/Ashish_Logo_f32cf644.jpg',
       alt: 'AKS Photography and Videography monogram logo'
     },
     'social-nvidia': {
@@ -43,7 +43,7 @@
       description:
         'High-contrast Facebook feed post built for immediate readability on mobile screens, pairing isolated subject compositing with bold headline color accents.',
       lightSurface: false,
-      src: '/assets/aistudio/NVIDIA_260029f0.jpg',
+      src: 'assets/NVIDIA_260029f0.jpg',
       alt: 'NVIDIA Breaking News social media post graphic'
     },
     'photo-outdoor-portrait': {
@@ -52,7 +52,7 @@
       description:
         'Natural-light outdoor portrait captured against rich crimson and magenta garden foliage with balanced skin tones and atmospheric depth.',
       lightSurface: false,
-      src: '/assets/aistudio/Salina_Edited_7360134d.jpg',
+      src: 'assets/Salina_Edited_7360134d.jpg',
       alt: 'Outdoor portrait photography with color grading'
     },
     'photo-studio-portrait': {
@@ -61,7 +61,7 @@
       description:
         'Controlled dark-backdrop commercial portrait using soft directional key lighting to preserve natural skin detail and sharp edge separation.',
       lightSurface: false,
-      src: '/assets/aistudio/Ashish_Professional_Photo_f1a06f9b.jpg',
+      src: 'assets/Ashish_Professional_Photo_f1a06f9b.jpg',
       alt: 'Commercial studio portrait by Ashish KC Photography'
     },
     'web-smart-travel': {

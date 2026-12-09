@@ -11,7 +11,6 @@ const HOST = '0.0.0.0';
 
 app.use('/css', express.static(path.join(__dirname, 'css')));
 app.use('/js', express.static(path.join(__dirname, 'js')));
-app.use('/assets', express.static(path.join(__dirname, 'public', 'assets')));
 app.use('/assets', express.static(path.join(__dirname, 'assets')));
 
 app.get(['/', '/index.html'], (_req, res) => {
