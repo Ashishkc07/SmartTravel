@@ -12,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261209f">
+  <link rel="stylesheet" href="css/style.css?v=20261209g">
   <link rel="stylesheet" href="css/immigration-promo.css">
 </head>
-<body>
+<body class="home-page">
   <div class="topbar">
     <div class="container">
       <div><strong>SMART TRAVELS &amp; MONEY TRANSFER</strong> | Fly world with us</div>
@@ -197,6 +197,202 @@
               </div>
             </div>
           </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="mobile-only-section mobile-rates-section" id="mobile-exchange-rates" aria-labelledby="mobile-rates-heading">
+      <div class="container">
+        <div class="mobile-section-card">
+          <div class="mobile-section-head">
+            <div>
+              <span class="kicker">LIVE EXCHANGE RATES</span>
+              <h2 id="mobile-rates-heading">Today&apos;s EUR Payout Rates</h2>
+            </div>
+            <a class="mobile-head-link" href="rates.html">Full Rates →</a>
+          </div>
+
+          <div class="mobile-estimator">
+            <div class="mobile-estimator-inputs">
+              <div class="field">
+                <label for="mobileCalcAmount">YOU SEND (EUR €)</label>
+                <input id="mobileCalcAmount" type="number" min="1" step="1" value="100" inputmode="decimal">
+              </div>
+              <div class="field">
+                <label for="mobileCalcCurrency">PAYOUT CURRENCY</label>
+                <select id="mobileCalcCurrency">
+                  <option value="NPR">🇳🇵 NPR (Nepal)</option>
+                  <option value="INR">🇮🇳 INR (India)</option>
+                  <option value="PKR">🇵🇰 PKR (Pakistan)</option>
+                  <option value="BDT">🇧🇩 BDT (Bangladesh)</option>
+                  <option value="USD">🇺🇸 USD (USA)</option>
+                  <option value="GBP">🇬🇧 GBP (UK)</option>
+                </select>
+              </div>
+            </div>
+            <div class="mobile-estimator-result">
+              <span>Estimated payout</span>
+              <strong id="mobileCalcResult">Checking rate…</strong>
+            </div>
+          </div>
+
+          <div class="mobile-rates-updated" id="mobileRatesUpdated">Loading published exchange rates…</div>
+          <div class="mobile-rates-list" id="mobileRatesList">
+            <div class="mobile-loading-box">Fetching latest exchange rates…</div>
+          </div>
+
+          <div class="mobile-section-actions">
+            <a class="btn btn-primary" href="https://wa.me/351920100670?text=Hello%20Smart%20Travel%2C%20please%20confirm%20today%27s%20exchange%20rate." target="_blank" rel="noopener noreferrer">Confirm Rate on WhatsApp ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mobile-only-section mobile-news-section" id="mobile-immigration-news" aria-labelledby="mobile-news-heading">
+      <div class="container">
+        <div class="mobile-section-card mobile-news-card">
+          <div class="mobile-section-head">
+            <div>
+              <span class="kicker">IMMIGRATION NEWS</span>
+              <h2 id="mobile-news-heading">Latest Portugal &amp; AIMA Updates</h2>
+            </div>
+            <a class="mobile-head-link" href="immigration.html">All News →</a>
+          </div>
+
+          <div class="mobile-news-langs" role="tablist" aria-label="Select immigration news language">
+            <button class="mobile-lang-btn is-active" type="button" role="tab" aria-selected="true" data-mobile-news-lang="en">English</button>
+            <button class="mobile-lang-btn" type="button" role="tab" aria-selected="false" data-mobile-news-lang="ne">नेपाली</button>
+            <button class="mobile-lang-btn" type="button" role="tab" aria-selected="false" data-mobile-news-lang="pt">Português</button>
+          </div>
+
+          <div class="mobile-news-list" id="mobileNewsList">
+            <div class="mobile-loading-box">Loading latest immigration news…</div>
+          </div>
+
+          <div class="mobile-section-actions">
+            <a class="btn btn-navy" href="immigration.html">Open Immigration News Desk →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mobile-only-section mobile-photo-section" id="mobile-photography-contact" aria-labelledby="mobile-photo-heading">
+      <div class="container">
+        <div class="mobile-section-card">
+          <div class="mobile-section-head">
+            <div>
+              <span class="kicker">CREATIVE &amp; PHOTOGRAPHY STUDIO</span>
+              <h2 id="mobile-photo-heading">Book Photography &amp; Studio Work</h2>
+              <p class="mobile-section-sub">Direct enquiry to Creative Director Mr. Ashish Khatri KC (+351 920 050 017).</p>
+            </div>
+          </div>
+
+          <form class="mobile-photo-form" id="mobilePhotoForm" action="javascript:void(0)" onsubmit="event.preventDefault();">
+            <div class="field">
+              <label for="mobilePhotoService">WHAT DO YOU NEED?</label>
+              <select id="mobilePhotoService" name="service" required>
+                <option value="Photography">Commercial / Portrait Photography</option>
+                <option value="Event Photography">Event &amp; Family Photography</option>
+                <option value="Videography">Promotional Videography &amp; Reels</option>
+                <option value="Graphic designing">Logo, Visiting Cards &amp; Graphic Design</option>
+                <option value="Website development">Business Website Development</option>
+                <option value="Creative studio (Photo, Video, Design & Web)">Full Creative Studio Package</option>
+              </select>
+            </div>
+            <div class="mobile-photo-row">
+              <div class="field">
+                <label for="mobilePhotoName">YOUR NAME</label>
+                <input id="mobilePhotoName" name="name" required placeholder="e.g. Daniela Costa">
+              </div>
+              <div class="field">
+                <label for="mobilePhotoPhone">PHONE / WHATSAPP</label>
+                <input id="mobilePhotoPhone" name="phone" required placeholder="e.g. +351 920 050 017">
+              </div>
+            </div>
+            <div class="field">
+              <label for="mobilePhotoDate">PREFERRED DATE / LOCATION (OPTIONAL)</label>
+              <input id="mobilePhotoDate" name="shootDate" placeholder="e.g. Next weekend in Lisbon">
+            </div>
+            <div class="field">
+              <label for="mobilePhotoMessage">PROJECT DETAILS</label>
+              <textarea id="mobilePhotoMessage" name="message" placeholder="Tell us about your shoot, products, event, or design idea..."></textarea>
+            </div>
+
+            <button class="btn btn-primary mobile-full-btn" id="mobilePhotoSubmitBtn" type="submit">Send Photography Inquiry on WhatsApp →</button>
+            <div class="formnote">Opens Creative Studio WhatsApp (+351 920 050 017) with your request ready.</div>
+
+            <div class="formstatus" id="mobilePhotoStatus" role="status" aria-live="polite">
+              <div class="formstatus-title">Your photography inquiry is ready on WhatsApp:</div>
+              <pre class="formstatus-preview" id="mobilePhotoPreview"></pre>
+              <div class="formstatus-actions">
+                <a class="btn btn-primary" id="mobilePhotoWhatsappFallback" href="https://wa.me/351920050017" target="_blank" rel="noopener noreferrer">Open WhatsApp Now ↗</a>
+                <button class="btn btn-ghost-dark" id="copyMobilePhotoBtn" type="button">Copy Details</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="mobile-only-section mobile-sell-section" id="mobile-what-we-sell" aria-labelledby="mobile-sell-heading">
+      <div class="container">
+        <div class="mobile-section-head">
+          <div>
+            <span class="kicker">WHAT WE OFFER</span>
+            <h2 id="mobile-sell-heading">Everything we sell &amp; deliver</h2>
+            <p class="mobile-section-sub">Worldwide travel, transparent EUR transfers, and in-house creative production in Lisbon.</p>
+          </div>
+          <a class="mobile-head-link" href="services.html">All Services →</a>
+        </div>
+
+        <div class="mobile-sell-grid">
+          <a class="mobile-sell-item" href="#flight-inquiry">
+            <span class="mobile-sell-icon" aria-hidden="true">✈</span>
+            <div>
+              <strong>Flight Tickets Worldwide</strong>
+              <span>Round-trip, one-way, multi-city &amp; family fares</span>
+            </div>
+          </a>
+
+          <a class="mobile-sell-item" href="rates.html">
+            <span class="mobile-sell-icon" aria-hidden="true">💶</span>
+            <div>
+              <strong>Money Transfers (Remittance)</strong>
+              <span>EUR payouts to Nepal, India, Pakistan, Bangladesh, US &amp; UK</span>
+            </div>
+          </a>
+
+          <a class="mobile-sell-item" href="contact.html?service=Visa%20%26%20travel%20documents">
+            <span class="mobile-sell-icon" aria-hidden="true">🛂</span>
+            <div>
+              <strong>Visa &amp; Travel Documentation</strong>
+              <span>Verified flight itineraries, transit advice &amp; travel insurance</span>
+            </div>
+          </a>
+
+          <a class="mobile-sell-item" href="contact.html?service=Holiday%20%26%20hotel%20package">
+            <span class="mobile-sell-icon" aria-hidden="true">🏨</span>
+            <div>
+              <strong>Holiday &amp; Hotel Packages</strong>
+              <span>Flights, hotels &amp; airport transfers bundled together</span>
+            </div>
+          </a>
+
+          <a class="mobile-sell-item" href="#mobile-photography-contact">
+            <span class="mobile-sell-icon" aria-hidden="true">📸</span>
+            <div>
+              <strong>Photography &amp; Videography</strong>
+              <span>Commercial shoots, portraits, events &amp; promo reels</span>
+            </div>
+          </a>
+
+          <a class="mobile-sell-item" href="portfolio.html">
+            <span class="mobile-sell-icon" aria-hidden="true">🎨</span>
+            <div>
+              <strong>Graphic Design &amp; Websites</strong>
+              <span>Logos, visiting cards, social graphics &amp; business websites</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -697,6 +893,9 @@
     <button class="floating-action back-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
   </div>
 
-  <script src="js/script.js?v=20261209f" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/script.js?v=20261209g" defer></script>
+  <script src="js/mobile-home.js?v=20261209g" defer></script>
 </body>
 </html>

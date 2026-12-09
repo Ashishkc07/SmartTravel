@@ -2464,6 +2464,11 @@ section {
   transform: translateX(3px);
 }
 
+/* Mobile-Only Home View Blocks (hidden on desktop so desktop view stays untouched) */
+.mobile-only-section {
+  display: none;
+}
+
 .whatsapp-contact {
   color: #087e85;
 }
@@ -2783,7 +2788,7 @@ footer {
     max-height: calc(100vh - 74px);
   }
   .hero {
-    padding: 58px 0 56px;
+    padding: 42px 0 40px;
   }
   .hero-grid {
     grid-template-columns: 1fr;
@@ -2802,8 +2807,305 @@ footer {
     justify-content: center;
   }
   .hero-visual {
-    min-height: 290px;
-    margin-top: 10px;
+    display: none;
+  }
+  body.home-page main {
+    display: flex;
+    flex-direction: column;
+  }
+  body.home-page .hero {
+    order: 1;
+  }
+  body.home-page #flight-inquiry {
+    order: 2;
+  }
+  body.home-page #mobile-exchange-rates {
+    order: 3;
+  }
+  body.home-page #mobile-immigration-news {
+    order: 4;
+  }
+  body.home-page #mobile-photography-contact {
+    order: 5;
+  }
+  body.home-page #mobile-what-we-sell {
+    order: 6;
+  }
+  body.home-page #client-reviews {
+    order: 7;
+  }
+  body.home-page #booking-faq {
+    order: 8;
+  }
+  body.home-page .cta {
+    order: 9;
+  }
+  body.home-page .truststrip,
+  body.home-page .highlights-strip,
+  body.home-page .gateway-section,
+  body.home-page .immigration-promo {
+    display: none;
+  }
+  .mobile-only-section {
+    display: block;
+    padding: 28px 0;
+  }
+  .mobile-rates-section {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .mobile-news-section {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+  .mobile-photo-section {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .mobile-sell-section {
+    background: #fff;
+  }
+  .mobile-section-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 10px 28px rgba(13, 42, 105, 0.06);
+  }
+  .mobile-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .mobile-section-head h2 {
+    font-size: 21px;
+    line-height: 1.25;
+    color: var(--navy2);
+    margin: 6px 0 0;
+  }
+  .mobile-section-sub {
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .mobile-head-link {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--teal-dark);
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+  .mobile-estimator {
+    background: linear-gradient(125deg, var(--navy2), #1540a2);
+    color: #fff;
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 14px;
+  }
+  .mobile-estimator-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .mobile-estimator .field label {
+    color: #b7d2f7;
+  }
+  .mobile-estimator .field input,
+  .mobile-estimator .field select {
+    min-height: 44px;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  .mobile-estimator-result {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .mobile-estimator-result span {
+    font-size: 11px;
+    color: #cde2ff;
+    font-weight: 600;
+  }
+  .mobile-estimator-result strong {
+    font-size: 18px;
+    font-weight: 800;
+    color: #64dce2;
+    font-variant-numeric: tabular-nums;
+  }
+  .mobile-rates-updated {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .mobile-rates-list {
+    display: grid;
+    gap: 8px;
+  }
+  .mobile-rate-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .mobile-rate-left strong,
+  .mobile-rate-right strong {
+    display: block;
+    font-size: 13px;
+    color: var(--navy2);
+    font-variant-numeric: tabular-nums;
+  }
+  .mobile-rate-left span,
+  .mobile-rate-right span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .mobile-rate-right {
+    text-align: right;
+  }
+  .mobile-rate-right strong {
+    font-size: 15px;
+    color: var(--teal-dark);
+  }
+  .mobile-loading-box {
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .mobile-section-actions {
+    margin-top: 16px;
+  }
+  .mobile-section-actions .btn,
+  .mobile-full-btn {
+    width: 100%;
+    min-height: 48px;
+  }
+  .mobile-news-langs {
+    display: inline-flex;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 12px;
+    background: #eaf1f8;
+    margin-bottom: 14px;
+  }
+  .mobile-lang-btn {
+    border: 0;
+    background: transparent;
+    color: #344462;
+    padding: 9px 14px;
+    min-height: 40px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mobile-lang-btn.is-active {
+    background: #fff;
+    color: var(--navy);
+    box-shadow: 0 2px 8px rgba(16, 47, 128, 0.12);
+  }
+  .mobile-news-list {
+    display: grid;
+    gap: 12px;
+  }
+  .mobile-news-item {
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .mobile-news-meta {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin-bottom: 4px;
+  }
+  .mobile-news-item h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--navy2);
+  }
+  .mobile-news-item p {
+    margin: 0 0 8px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .mobile-news-item a {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .mobile-photo-form {
+    display: grid;
+    gap: 12px;
+  }
+  .mobile-photo-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .mobile-sell-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .mobile-sell-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    min-height: 64px;
+    transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+  }
+  .mobile-sell-item:active {
+    transform: scale(0.99);
+    border-color: var(--teal);
+  }
+  .mobile-sell-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--sky);
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .mobile-sell-item strong {
+    display: block;
+    font-size: 14px;
+    color: var(--navy2);
+    margin-bottom: 2px;
+  }
+  .mobile-sell-item span {
+    display: block;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--muted);
   }
   .logo-halo {
     width: 240px;
@@ -2940,6 +3242,8 @@ footer {
   .flight-fields-grid,
   .flight-contact-grid,
   .kids-ages-grid,
+  .mobile-photo-row,
+  .mobile-estimator-inputs,
   .checklist {
     grid-template-columns: 1fr;
   }
