@@ -74,3 +74,12 @@ The public information centre is available at `/immigration.html`. It displays o
 6. Add the English title, summary and article body. Add Nepali and Portuguese translations, official source name and URL, and the date the source was last checked. Leave **Publish this article** unchecked to save a private draft.
 
 Article content is plain text; use paragraph breaks for readability. The public page shows the translation selected by the visitor, falling back to English if a translation is missing. Verify immigration rules with AIMA or the relevant Portuguese government authority before publishing. Do not describe Smart Travel content as legal advice or guarantee an application outcome.
+
+
+## Office address and map
+The public homepage now includes the Smart Travel office address and an embedded Google Map in the Contact section, plus a directions link. The Portugal Immigration Hub footer also displays the office address.
+
+Office address:
+R. do Arco da Graça 35, 1150-049 Lisboa, Portugal
+
+The map uses Google's address search embed and does not require a Google Maps API key.

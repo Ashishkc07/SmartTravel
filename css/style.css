@@ -74,3 +74,75 @@ h1,h2,h3,h4,.brandtext b,.footerbrand b,.btn,.kicker,.eyebrow,.navlinks{font-fam
 .rates-empty{grid-column:1/-1;padding:25px;text-align:center;color:var(--muted);font-size:13px;background:#f7fafc;border-radius:14px}
 .rates-disclaimer{font-size:10px;line-height:1.8;color:var(--muted);margin:0 0 20px}.rates-panel>.btn{font-size:11px}
 @media(max-width:600px){.rates-panel{padding:19px}.rates-toolbar{align-items:flex-start;flex-direction:column}.rates-grid{grid-template-columns:1fr}.rate-card{padding:14px}}
+
+
+/* Smart Travel office address and Google Maps */
+.office-address {
+  align-items: flex-start;
+}
+.office-address strong {
+  color: #102f80;
+}
+.address-directions {
+  display: inline-block;
+  margin-top: 7px;
+  color: #119d9a;
+  font-weight: 700;
+  text-decoration: none;
+}
+.office-location {
+  display: grid;
+  grid-template-columns: minmax(220px, .8fr) minmax(0, 1.35fr);
+  gap: 30px;
+  align-items: center;
+  margin-top: 42px;
+  padding: 30px;
+  background: #f4f8fc;
+  border: 1px solid #e5edf5;
+  border-radius: 16px;
+}
+.office-location-heading h2 {
+  color: #102f80;
+  margin: 8px 0 12px;
+}
+.office-location-heading p {
+  color: #627087;
+  line-height: 1.7;
+}
+.office-location-heading .office-address-text {
+  color: #243650;
+  margin: 18px 0;
+}
+.office-directions {
+  display: inline-flex;
+  width: fit-content;
+  text-decoration: none;
+}
+.office-map-wrap {
+  overflow: hidden;
+  border-radius: 12px;
+  min-height: 300px;
+  box-shadow: 0 8px 24px rgba(16, 47, 128, .10);
+}
+.office-map-wrap iframe {
+  display: block;
+  width: 100%;
+  min-height: 360px;
+  border: 0;
+}
+.footer-address {
+  margin: 12px 0 0;
+  max-width: 260px;
+  color: rgba(255,255,255,.78);
+  font-size: 12px;
+  line-height: 1.6;
+}
+@media (max-width: 760px) {
+  .office-location {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .office-map-wrap iframe {
+    min-height: 300px;
+  }
+}
