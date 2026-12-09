@@ -80,17 +80,17 @@
       }
     },
     'web-immigration-hub': {
-      title: 'Portugal Immigration Hub — Trilingual Portal',
+      title: 'Portugal Immigration News — Trilingual Portal',
       meta: 'Website Developed · English · नेपाली · Português',
       description:
-        'Multilingual immigration information hub allowing visitors to switch languages between English, Nepali, and Portuguese, filter AIMA categories, and search guides instantly.',
+        'Multilingual immigration news portal allowing visitors to switch languages between English, Nepali, and Portuguese, filter AIMA categories, and search news and guides instantly.',
       liveHref: 'immigration.html',
-      liveLabel: 'Open Live Portal ↗',
+      liveLabel: 'Open Live News ↗',
       webMock: {
         url: 'smarttravel.pt/immigration',
         theme: 'teal',
-        kicker: 'PORTUGAL IMMIGRATION HUB',
-        headline: 'AIMA updates & residence guides across three languages.',
+        kicker: 'PORTUGAL IMMIGRATION NEWS',
+        headline: 'AIMA news & residence updates across three languages.',
         highlights: ['English', 'नेपाली', 'Português']
       }
     }
