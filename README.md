@@ -58,3 +58,19 @@ The website now includes a public exchange rate section and an owner dashboard a
 ### Before launch
 
 Confirm the permitted destinations and rate display wording with Ria. Enter only rates and fees supplied through your authorised agent process. Rates can vary by amount, payment method, delivery method and channel.
+
+
+## Portugal Immigration Hub (English, Nepali and Portuguese)
+
+The public information centre is available at `/immigration.html`. It displays only published articles, supports English (`en`), Nepali (`ne`) and Portuguese (`pt`) content, category filters and search. Each article stores its official source name and URL plus a last verified date. Articles are entered manually by the authorised owner; this is not an automatic AIMA feed.
+
+### Supabase setup for Immigration Hub
+
+1. After the existing exchange-rate migration has succeeded, open **Supabase → SQL Editor → New query**.
+2. Copy and run the complete file `supabase/migrations/202612090002_create_immigration_articles.sql`.
+3. The migration creates `public.immigration_articles` and its Row Level Security policies. Public visitors can read published articles only. The configured owner email can manage all articles.
+4. Redeploy the complete website folder to GitHub Pages.
+5. Open `/admin/`, sign in with the existing owner account, then use **Portugal Immigration Hub · Articles** below the exchange rate tools.
+6. Add the English title, summary and article body. Add Nepali and Portuguese translations, official source name and URL, and the date the source was last checked. Leave **Publish this article** unchecked to save a private draft.
+
+Article content is plain text; use paragraph breaks for readability. The public page shows the translation selected by the visitor, falling back to English if a translation is missing. Verify immigration rules with AIMA or the relevant Portuguese government authority before publishing. Do not describe Smart Travel content as legal advice or guarantee an application outcome.
