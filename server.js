@@ -25,16 +25,22 @@ app.get(['/portfolio', '/portfolio.html'], (_req, res) => {
   res.sendFile(path.join(__dirname, 'portfolio.html'));
 });
 
-app.get('/admin', (req, res, next) => {
-  if (!req.path.endsWith('/')) {
-    const queryIndex = req.originalUrl.indexOf('?');
-    const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
-    return res.redirect(301, `/admin/${query}`);
+app.get('/admin', (req, res) => {
+  if (req.path === '/admin/') {
+    return res.sendFile(path.join(__dirname, 'admin', 'index.html'));
   }
-  return next();
+  const queryIndex = req.originalUrl.indexOf('?');
+  const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
+  return res.redirect(301, `/admin/${query}`);
 });
 
-app.get(['/admin/', '/admin/index.html'], (_req, res) => {
+app.get('/admin.html', (req, res) => {
+  const queryIndex = req.originalUrl.indexOf('?');
+  const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
+  return res.redirect(301, `/admin/${query}`);
+});
+
+app.get('/admin/index.html', (_req, res) => {
   res.sendFile(path.join(__dirname, 'admin', 'index.html'));
 });
 
