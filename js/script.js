@@ -85,7 +85,7 @@
 
   // Staggered scroll reveal using IntersectionObserver
   const revealSelectors =
-    '.sectionhead, .flight-panel, .gateway-card, .highlight-box, .servicecard, .aboutcopy, .aboutart, .milestone-card, .step, .leadership-card, .contactintro, .contactlink, .formbox, .ctabox, .rates-estimator, .rates-panel, .office-location, .immigration-promo-inner';
+    '.sectionhead, .flight-panel, .gateway-card, .review-card, .highlight-box, .servicecard, .aboutcopy, .aboutart, .milestone-card, .step, .leadership-card, .contactintro, .contactlink, .formbox, .ctabox, .rates-estimator, .rates-panel, .office-location, .immigration-promo-inner';
   const revealItems = [...document.querySelectorAll(revealSelectors)];
 
   if (revealItems.length && 'IntersectionObserver' in window && !prefersReducedMotion) {
@@ -175,6 +175,52 @@
       });
     });
   }
+
+  // Home page client reviews category filtering & translation toggle
+  const reviewTabs = [...document.querySelectorAll('.filter-tab[data-review-filter]')];
+  const reviewCards = [...document.querySelectorAll('.review-card[data-review-category]')];
+
+  if (reviewTabs.length && reviewCards.length) {
+    const applyReviewFilter = (category) => {
+      let delayIndex = 0;
+      reviewCards.forEach((card) => {
+        const categories = (card.dataset.reviewCategory || '').split(/\s+/);
+        const matches = category === 'all' || categories.includes(category);
+        card.classList.toggle('is-hidden', !matches);
+        card.classList.remove('is-entering');
+        if (matches) {
+          card.style.animationDelay = `${Math.min(delayIndex * 45, 240)}ms`;
+          void card.offsetWidth;
+          card.classList.add('is-entering', 'is-visible');
+          delayIndex += 1;
+        }
+      });
+
+      reviewTabs.forEach((tab) => {
+        const active = tab.dataset.reviewFilter === category;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+    };
+
+    reviewTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        applyReviewFilter(tab.dataset.reviewFilter || 'all');
+      });
+    });
+  }
+
+  document.querySelectorAll('.review-translate-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.review-card');
+      const translation = card ? card.querySelector('.review-translation') : null;
+      if (!translation) return;
+      const isHidden = translation.hidden;
+      translation.hidden = !isHidden;
+      btn.setAttribute('aria-expanded', String(isHidden));
+      btn.textContent = isHidden ? 'Hide English translation' : 'View English translation';
+    });
+  });
 
   // Smooth scroll progress bar & back-to-top button visibility
   let scrollTicking = false;
