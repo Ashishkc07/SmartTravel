@@ -2,7 +2,15 @@
 (() => {
   'use strict';
 
-  const WHATSAPP_NUMBER = '351920050017';
+  const WHATSAPP_NUMBER = '351920100670';
+  const CREATIVE_WHATSAPP_NUMBER = '351920050017';
+  const CREATIVE_SERVICES = new Set([
+    'Graphic designing',
+    'Photography',
+    'Videography',
+    'Website development',
+    'Creative studio (Photo, Video, Design & Web)'
+  ]);
   const menuButton = document.getElementById('menuBtn');
   const navigation = document.getElementById('navLinks');
   const enquiryForm = document.getElementById('enquiryForm');
@@ -115,7 +123,8 @@
         `Message: ${customerMessage || 'I would like more information about this service.'}`
       ].join('\n');
 
-      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      const targetWhatsapp = CREATIVE_SERVICES.has(service) ? CREATIVE_WHATSAPP_NUMBER : WHATSAPP_NUMBER;
+      const whatsappUrl = `https://wa.me/${targetWhatsapp}?text=${encodeURIComponent(message)}`;
       if (whatsappFallback) whatsappFallback.href = whatsappUrl;
       if (formStatus) formStatus.classList.add('is-visible');
 
@@ -127,4 +136,13 @@
       }
     });
   }
+
+  // Allow clicking anywhere on Mr. Ashish Khatri KC's card to open his portfolio page.
+  document.querySelectorAll('.leadership-card-link[data-href]').forEach((card) => {
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('a, button')) return;
+      const targetUrl = card.getAttribute('data-href');
+      if (targetUrl) window.location.href = targetUrl;
+    });
+  });
 })();
