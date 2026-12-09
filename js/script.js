@@ -85,7 +85,7 @@
 
   // Staggered scroll reveal using IntersectionObserver
   const revealSelectors =
-    '.sectionhead, .flight-panel, .gateway-card, .review-card, .highlight-box, .servicecard, .aboutcopy, .aboutart, .milestone-card, .step, .leadership-card, .contactintro, .contactlink, .formbox, .ctabox, .rates-estimator, .rates-panel, .office-location, .immigration-promo-inner';
+    '.sectionhead, .flight-panel, .gateway-card, .review-card, .booking-faq-wrap, .highlight-box, .servicecard, .aboutcopy, .aboutart, .milestone-card, .step, .leadership-card, .contactintro, .contactlink, .formbox, .ctabox, .rates-estimator, .rates-panel, .office-location, .immigration-promo-inner';
   const revealItems = [...document.querySelectorAll(revealSelectors)];
 
   if (revealItems.length && 'IntersectionObserver' in window && !prefersReducedMotion) {
@@ -405,6 +405,9 @@
       renderKidsAgeFields();
     }
 
+    const flightStatusTitle = document.getElementById('flightStatusTitle');
+    const flightSubmitBtn = document.getElementById('flightSubmitBtn');
+
     if (copyFlightBtn) {
       copyFlightBtn.addEventListener('click', async () => {
         if (!lastFlightMessage) return;
@@ -475,6 +478,27 @@
 
   // Build WhatsApp message from validated enquiry form (Contact page)
   if (enquiryForm) {
+    const enquirySummaryPreview = document.getElementById('enquirySummaryPreview');
+    const copyEnquiryBtn = document.getElementById('copyEnquiryBtn');
+    let lastEnquiryMessage = '';
+
+    if (copyEnquiryBtn) {
+      copyEnquiryBtn.addEventListener('click', async () => {
+        if (!lastEnquiryMessage) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(lastEnquiryMessage);
+            copyEnquiryBtn.textContent = 'Copied ✓';
+            setTimeout(() => {
+              copyEnquiryBtn.textContent = 'Copy Message';
+            }, 2200);
+          }
+        } catch (_err) {
+          copyEnquiryBtn.textContent = 'Copy manually above';
+        }
+      });
+    }
+
     enquiryForm.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!enquiryForm.reportValidity()) return;
@@ -485,7 +509,7 @@
       const service = String(formData.get('service') || '').trim();
       const customerMessage = String(formData.get('message') || '').trim();
 
-      const message = [
+      lastEnquiryMessage = [
         'Hello Smart Travel & Money Transfer,',
         '',
         `Name: ${name}`,
@@ -495,13 +519,47 @@
       ].join('\n');
 
       const targetWhatsapp = CREATIVE_SERVICES.has(service) ? CREATIVE_WHATSAPP_NUMBER : WHATSAPP_NUMBER;
-      const whatsappUrl = `https://wa.me/${targetWhatsapp}?text=${encodeURIComponent(message)}`;
+      const whatsappUrl = `https://wa.me/${targetWhatsapp}?text=${encodeURIComponent(lastEnquiryMessage)}`;
+      if (enquirySummaryPreview) enquirySummaryPreview.textContent = lastEnquiryMessage;
       if (whatsappFallback) whatsappFallback.href = whatsappUrl;
-      if (formStatus) formStatus.classList.add('is-visible');
+      if (formStatus) {
+        formStatus.classList.add('is-visible');
+        formStatus.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+      }
 
       openWhatsappLink(whatsappUrl);
     });
   }
+
+  // Home page Booking Flights & Transfers FAQ + International Corridors accordion
+  document.querySelectorAll('.faq-trigger, .faq-sites-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const targetId = trigger.getAttribute('aria-controls');
+      const panel = targetId ? document.getElementById(targetId) : null;
+      if (!panel) return;
+      const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!isExpanded));
+      panel.hidden = isExpanded;
+    });
+  });
+
+  // Prefill Flight Inquiry form when user clicks a popular route inside International Corridors
+  document.querySelectorAll('.faq-route-btn[data-route-from][data-route-to]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const fromField = document.getElementById('flightFrom');
+      const toField = document.getElementById('flightTo');
+      const departField = document.getElementById('flightDepartDate');
+      const inquirySection = document.getElementById('flight-inquiry');
+      if (fromField) fromField.value = btn.dataset.routeFrom || '';
+      if (toField) toField.value = btn.dataset.routeTo || '';
+      if (inquirySection) {
+        inquirySection.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+      if (departField) {
+        setTimeout(() => departField.focus({ preventScroll: true }), prefersReducedMotion ? 0 : 350);
+      }
+    });
+  });
 
   // Allow clicking anywhere on Mr. Ashish Khatri KC's card to open his portfolio page
   document.querySelectorAll('.leadership-card-link[data-href]').forEach((card) => {

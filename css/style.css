@@ -2282,6 +2282,188 @@ section {
   color: var(--muted);
 }
 
+/* Booking Flights & Transfers FAQ Accordion */
+.booking-faq {
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+
+.booking-faq-head {
+  margin-bottom: 24px;
+}
+
+.booking-faq-head h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+  color: var(--navy2);
+  margin: 10px 0 0;
+  letter-spacing: -0.4px;
+}
+
+.faq-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+  align-items: start;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-trigger,
+.faq-sites-trigger {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 19px 4px;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  transition: color 0.18s var(--ease-out);
+}
+
+.faq-trigger {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.faq-trigger:hover,
+.faq-trigger[aria-expanded="true"],
+.faq-sites-trigger:hover,
+.faq-sites-trigger[aria-expanded="true"] {
+  color: var(--navy);
+}
+
+.faq-chevron {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--navy);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.faq-trigger[aria-expanded="true"] .faq-chevron,
+.faq-sites-trigger[aria-expanded="true"] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-panel {
+  padding: 0 4px 18px;
+  animation: statusIn 0.2s var(--ease-out) both;
+}
+
+.faq-panel[hidden] {
+  display: none;
+}
+
+.faq-panel p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.72;
+  color: var(--muted);
+}
+
+.faq-panel a {
+  color: var(--teal-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq-panel a:hover {
+  color: var(--navy);
+}
+
+.faq-sites-accordion {
+  margin-top: 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-sites-trigger {
+  font-size: clamp(19px, 2.2vw, 23px);
+  font-weight: 800;
+  color: var(--navy2);
+  padding: 20px 4px;
+}
+
+.faq-sites-panel {
+  padding: 8px 4px 28px;
+  animation: statusIn 0.2s var(--ease-out) both;
+}
+
+.faq-sites-panel[hidden] {
+  display: none;
+}
+
+.faq-sites-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 28px;
+}
+
+.faq-sites-col h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: 0.4px;
+}
+
+.faq-route-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+
+.faq-route-btn {
+  border: 0;
+  background: transparent;
+  padding: 7px 0;
+  min-height: 40px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+}
+
+.faq-route-btn:hover {
+  color: var(--teal-dark);
+  transform: translateX(3px);
+}
+
+.faq-corridor-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.faq-corridor-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+}
+
+.faq-corridor-list a:hover {
+  color: var(--navy);
+  transform: translateX(3px);
+}
+
 .whatsapp-contact {
   color: #087e85;
 }
@@ -2656,6 +2838,9 @@ footer {
   .gateway-grid,
   .servicegrid,
   .reviews-grid,
+  .faq-columns,
+  .faq-sites-grid,
+  .faq-route-links,
   .aboutgrid,
   .contactgrid,
   .stepgrid,

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261209c">
+  <link rel="stylesheet" href="css/style.css?v=20261209f">
   <link rel="stylesheet" href="css/immigration-promo.css">
 </head>
 <body>
@@ -185,7 +185,7 @@
 
             <div class="flight-submit-row">
               <div class="formnote">Opens WhatsApp (+351 920 100 670) with your complete flight details pre-filled.</div>
-              <button class="btn btn-primary" type="submit">Send Flight Inquiry on WhatsApp →</button>
+              <button class="btn btn-primary" id="flightSubmitBtn" type="submit">Send Flight Inquiry on WhatsApp →</button>
             </div>
 
             <div class="formstatus" id="flightFormStatus" role="status" aria-live="polite">
@@ -441,6 +441,190 @@
       </div>
     </section>
 
+    <section class="booking-faq" id="booking-faq" aria-labelledby="booking-faq-heading">
+      <div class="container booking-faq-wrap">
+        <div class="booking-faq-head">
+          <span class="kicker">FREQUENTLY ASKED QUESTIONS</span>
+          <h2 id="booking-faq-heading">Booking flights &amp; transfers with Smart Travel</h2>
+        </div>
+
+        <div class="faq-columns">
+          <div class="faq-column">
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-answer-1">
+                <span>How does booking a flight with Smart Travel work?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-answer-1" hidden>
+                <p>Fill out the <a href="#flight-inquiry">flight inquiry form</a> above with your route, travel dates, adults, and children&apos;s ages. Your details open directly in WhatsApp (+351 920 100 670), where our Lisbon team checks live airline availability, transit requirements, and baggage allowances before confirming your fare.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-answer-2">
+                <span>How can I find the best flight fares from Lisbon?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-answer-2" hidden>
+                <p>Booking ahead, selecting mid-week departures, and allowing flexible travel dates (+/- 2 days in the notes field) often lowers ticket prices. Tell us your budget or preferred transit hubs and we will compare multiple airline combinations for you.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-answer-3">
+                <span>Why do you ask for children&apos;s and infants&apos; exact ages?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-answer-3" hidden>
+                <p>Airlines apply different pricing and seating rules for infants under 2 years (lap or own seat) and children aged 2 to 11. Providing each child&apos;s age at the time of travel lets us calculate exact family discounts and keep seats together.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-answer-4">
+                <span>Can I book round-trip, one-way, or multi-city itineraries?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-answer-4" hidden>
+                <p>Yes. Switch the tab at the top of the flight form between Round-trip, One-way, and Multi-city. For multi-stop routes or group trips, list your preferred stops in the notes field and we will arrange a cohesive itinerary.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-answer-5">
+                <span>What happens after I confirm my flight booking?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-answer-5" hidden>
+                <p>Once you approve the quote and share passenger passport details, we issue your official e-ticket with booking reference (PNR), baggage allowance summary, and check-in guidance, with ongoing WhatsApp support until departure.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-column">
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-answer-6">
+                <span>Does Smart Travel also handle international money transfers?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-answer-6" hidden>
+                <p>Yes. You can check our daily indicative payouts and estimate your EUR transfer on the <a href="rates.html">Live Rates</a> page for Nepal, India, Pakistan, Bangladesh, USA, and the UK before visiting our Lisbon office or messaging us.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-answer-7">
+                <span>Do you assist with visa itineraries and travel documentation?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-answer-7" hidden>
+                <p>Yes. We help prepare verified flight itineraries for visa submissions, explain transit visa rules, and guide travellers on travel insurance and supporting travel documents. You can also follow updates on our <a href="immigration.html">Immigration News</a> desk.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-answer-8">
+                <span>Can I request a flexible or date-changeable ticket?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-answer-8" hidden>
+                <p>Yes. Mention &ldquo;flexible ticket&rdquo; in the flight notes and we will present both standard and changeable fare classes side by side, clearly explaining airline date-change fees and refund rules before ticketing.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-answer-9">
+                <span>What about photography, video, and website design?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-answer-9" hidden>
+                <p>Alongside travel and transfers, our in-house <a href="services.html">Creative &amp; Web Studio</a> led by Creative Director Mr. Ashish Khatri KC provides photography, videography, graphic design, and custom websites via +351 920 050 017.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-answer-10">
+                <span>Can I visit your Smart Travel office in Lisbon?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-answer-10" hidden>
+                <p>Yes—visit us at R. do Arco da Gra&ccedil;a 35, 1150-049 Lisboa, Portugal, or view directions and direct WhatsApp contacts on our <a href="contact.html">Contact</a> page.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-sites-accordion">
+          <button class="faq-sites-trigger" type="button" aria-expanded="false" aria-controls="faq-corridors-panel">
+            <span>Our international routes &amp; currency corridors</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="faq-sites-panel" id="faq-corridors-panel" hidden>
+            <div class="faq-sites-grid">
+              <div class="faq-sites-col">
+                <h3>Popular Flight Corridors (Click to Prefill Quote)</h3>
+                <div class="faq-route-links">
+                  <button class="faq-route-btn" type="button" data-route-from="Lisbon (LIS)" data-route-to="Kathmandu (KTM)">Lisbon (LIS) &harr; Kathmandu (KTM)</button>
+                  <button class="faq-route-btn" type="button" data-route-from="Lisbon (LIS)" data-route-to="New Delhi (DEL)">Lisbon (LIS) &harr; New Delhi (DEL)</button>
+                  <button class="faq-route-btn" type="button" data-route-from="Lisbon (LIS)" data-route-to="Islamabad (ISB)">Lisbon (LIS) &harr; Islamabad (ISB)</button>
+                  <button class="faq-route-btn" type="button" data-route-from="Lisbon (LIS)" data-route-to="Dhaka (DAC)">Lisbon (LIS) &harr; Dhaka (DAC)</button>
+                  <button class="faq-route-btn" type="button" data-route-from="Lisbon (LIS)" data-route-to="London (LHR)">Lisbon (LIS) &harr; London (LHR)</button>
+                  <button class="faq-route-btn" type="button" data-route-from="Lisbon (LIS)" data-route-to="São Paulo (GRU)">Lisbon (LIS) &harr; S&atilde;o Paulo (GRU)</button>
+                </div>
+              </div>
+
+              <div class="faq-sites-col">
+                <h3>EUR Money Transfer Corridors</h3>
+                <ul class="faq-corridor-list">
+                  <li><a href="rates.html">Nepal &middot; EUR to NPR &rarr;</a></li>
+                  <li><a href="rates.html">India &middot; EUR to INR &rarr;</a></li>
+                  <li><a href="rates.html">Pakistan &middot; EUR to PKR &rarr;</a></li>
+                  <li><a href="rates.html">Bangladesh &middot; EUR to BDT &rarr;</a></li>
+                  <li><a href="rates.html">United States &middot; EUR to USD &rarr;</a></li>
+                  <li><a href="rates.html">United Kingdom &middot; EUR to GBP &rarr;</a></li>
+                </ul>
+              </div>
+
+              <div class="faq-sites-col">
+                <h3>Languages &amp; Lisbon Support Desks</h3>
+                <ul class="faq-corridor-list">
+                  <li><a href="immigration.html">English &middot; Immigration &amp; Travel Desk &rarr;</a></li>
+                  <li><a href="immigration.html">नेपाली &middot; Nepali Community Desk &rarr;</a></li>
+                  <li><a href="immigration.html">Portugu&ecirc;s &middot; Atendimento em Lisboa &rarr;</a></li>
+                  <li><a href="contact.html">Lisbon Office &middot; R. do Arco da Gra&ccedil;a 35 &rarr;</a></li>
+                  <li><a href="https://wa.me/351920100670" target="_blank" rel="noopener noreferrer">Travel WhatsApp &middot; +351 920 100 670 &rarr;</a></li>
+                  <li><a href="https://wa.me/351920050017" target="_blank" rel="noopener noreferrer">Studio WhatsApp &middot; +351 920 050 017 &rarr;</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="immigration-promo">
       <div class="container immigration-promo-inner">
         <div>
@@ -513,6 +697,6 @@
     <button class="floating-action back-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
   </div>
 
-  <script src="js/script.js?v=20261209c" defer></script>
+  <script src="js/script.js?v=20261209f" defer></script>
 </body>
 </html>
