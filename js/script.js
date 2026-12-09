@@ -85,7 +85,7 @@
 
   // Staggered scroll reveal using IntersectionObserver
   const revealSelectors =
-    '.sectionhead, .gateway-card, .highlight-box, .servicecard, .aboutcopy, .aboutart, .milestone-card, .step, .leadership-card, .contactintro, .contactlink, .formbox, .ctabox, .rates-estimator, .rates-panel, .office-location, .immigration-promo-inner';
+    '.sectionhead, .flight-panel, .gateway-card, .highlight-box, .servicecard, .aboutcopy, .aboutart, .milestone-card, .step, .leadership-card, .contactintro, .contactlink, .formbox, .ctabox, .rates-estimator, .rates-panel, .office-location, .immigration-promo-inner';
   const revealItems = [...document.querySelectorAll(revealSelectors)];
 
   if (revealItems.length && 'IntersectionObserver' in window && !prefersReducedMotion) {
@@ -223,7 +223,186 @@
     }
   }
 
-  // Build WhatsApp message from validated enquiry form
+  const openWhatsappLink = (url) => {
+    const tempLink = document.createElement('a');
+    tempLink.href = url;
+    tempLink.target = '_blank';
+    tempLink.rel = 'noopener noreferrer';
+    document.body.appendChild(tempLink);
+    tempLink.click();
+    tempLink.remove();
+  };
+
+  // Home page flight inquiry form -> WhatsApp
+  const flightForm = document.getElementById('flightInquiryForm');
+  if (flightForm) {
+    const tripInput = document.getElementById('flightTripType');
+    const tripTabs = [...document.querySelectorAll('.trip-tab[data-trip-type]')];
+    const fromInput = document.getElementById('flightFrom');
+    const toInput = document.getElementById('flightTo');
+    const swapBtn = document.getElementById('swapRouteBtn');
+    const departInput = document.getElementById('flightDepartDate');
+    const returnWrap = document.getElementById('flightReturnWrap');
+    const returnInput = document.getElementById('flightReturnDate');
+    const adultsInput = document.getElementById('flightAdults');
+    const kidsInput = document.getElementById('flightKids');
+    const kidsAgesBox = document.getElementById('kidsAgesBox');
+    const kidsAgesGrid = document.getElementById('flightKidsAgesGrid');
+    const flightStatus = document.getElementById('flightFormStatus');
+    const flightFallback = document.getElementById('flightWhatsappFallback');
+
+    const todayISO = new Date().toISOString().split('T')[0];
+    if (departInput) departInput.min = todayISO;
+    if (returnInput) returnInput.min = todayISO;
+
+    if (departInput && returnInput) {
+      departInput.addEventListener('change', () => {
+        if (departInput.value) {
+          returnInput.min = departInput.value;
+          if (returnInput.value && returnInput.value < departInput.value) {
+            returnInput.value = departInput.value;
+          }
+        }
+      });
+    }
+
+    const syncTripType = (type) => {
+      if (tripInput) tripInput.value = type;
+      tripTabs.forEach((tab) => {
+        const active = tab.dataset.tripType === type;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+      const isOneWay = type === 'One-way';
+      if (returnWrap) returnWrap.classList.toggle('is-disabled', isOneWay);
+      if (returnInput) {
+        returnInput.disabled = isOneWay;
+        if (isOneWay) returnInput.value = '';
+      }
+    };
+
+    tripTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        syncTripType(tab.dataset.tripType || 'Round-trip');
+      });
+    });
+
+    if (swapBtn && fromInput && toInput) {
+      swapBtn.addEventListener('click', () => {
+        const currentFrom = fromInput.value;
+        fromInput.value = toInput.value;
+        toInput.value = currentFrom;
+      });
+    }
+
+    const renderKidsAgeFields = () => {
+      if (!kidsInput || !kidsAgesBox || !kidsAgesGrid) return;
+      const count = Math.max(0, Math.min(10, parseInt(kidsInput.value || '0', 10) || 0));
+      const existingValues = [...kidsAgesGrid.querySelectorAll('select')].map((sel) => sel.value);
+      kidsAgesGrid.innerHTML = '';
+
+      if (count === 0) {
+        kidsAgesBox.hidden = true;
+        return;
+      }
+
+      kidsAgesBox.hidden = false;
+      const ageOptions = [
+        { value: 'Under 2 yrs (Infant)', label: 'Under 2 yrs (Infant)' },
+        ...Array.from({ length: 10 }, (_, idx) => {
+          const age = idx + 2;
+          return { value: `${age} yrs`, label: `${age} yrs` };
+        })
+      ];
+
+      for (let i = 0; i < count; i += 1) {
+        const field = document.createElement('div');
+        field.className = 'field';
+        const selectId = `kidAge_${i + 1}`;
+
+        const label = document.createElement('label');
+        label.setAttribute('for', selectId);
+        label.textContent = `CHILD ${i + 1} AGE`;
+
+        const select = document.createElement('select');
+        select.id = selectId;
+        select.name = `kidAge_${i + 1}`;
+        select.required = true;
+
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = 'Select age';
+        select.appendChild(placeholder);
+
+        ageOptions.forEach((optData) => {
+          const opt = document.createElement('option');
+          opt.value = optData.value;
+          opt.textContent = optData.label;
+          select.appendChild(opt);
+        });
+
+        if (existingValues[i]) {
+          select.value = existingValues[i];
+        }
+
+        field.append(label, select);
+        kidsAgesGrid.appendChild(field);
+      }
+    };
+
+    if (kidsInput) {
+      kidsInput.addEventListener('input', renderKidsAgeFields);
+      kidsInput.addEventListener('change', renderKidsAgeFields);
+      renderKidsAgeFields();
+    }
+
+    flightForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!flightForm.reportValidity()) return;
+
+      const tripType = tripInput ? tripInput.value : 'Round-trip';
+      const from = (fromInput?.value || '').trim();
+      const to = (toInput?.value || '').trim();
+      const departDate = departInput?.value || '';
+      const returnDate = returnInput && !returnInput.disabled ? returnInput.value : '';
+      const adults = Math.max(1, parseInt(adultsInput?.value || '1', 10) || 1);
+      const kids = Math.max(0, parseInt(kidsInput?.value || '0', 10) || 0);
+      const kidAges = kidsAgesGrid
+        ? [...kidsAgesGrid.querySelectorAll('select')].map((sel, idx) => `Child ${idx + 1}: ${sel.value}`)
+        : [];
+      const name = (document.getElementById('flightName')?.value || '').trim();
+      const phone = (document.getElementById('flightPhone')?.value || '').trim();
+      const notes = (document.getElementById('flightNotes')?.value || '').trim();
+
+      const passengerSummary =
+        kids > 0
+          ? `${adults} Adult${adults > 1 ? 's' : ''}, ${kids} Kid${kids > 1 ? 's' : ''} (${kidAges.join(', ')})`
+          : `${adults} Adult${adults > 1 ? 's' : ''}, 0 Kids`;
+
+      const lines = [
+        'Hello Smart Travel & Money Transfer,',
+        '',
+        'Flight Inquiry Details:',
+        `Trip Type: ${tripType}`,
+        `From: ${from}`,
+        `To: ${to}`,
+        `Departure Date: ${departDate}`
+      ];
+
+      if (returnDate) lines.push(`Return Date: ${returnDate}`);
+      lines.push(`Passengers: ${passengerSummary}`);
+      lines.push(`Name: ${name}`);
+      lines.push(`Phone / WhatsApp: ${phone}`);
+      if (notes) lines.push(`Preferences / Notes: ${notes}`);
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      if (flightFallback) flightFallback.href = whatsappUrl;
+      if (flightStatus) flightStatus.classList.add('is-visible');
+      openWhatsappLink(whatsappUrl);
+    });
+  }
+
+  // Build WhatsApp message from validated enquiry form (Contact page)
   if (enquiryForm) {
     enquiryForm.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -249,10 +428,7 @@
       if (whatsappFallback) whatsappFallback.href = whatsappUrl;
       if (formStatus) formStatus.classList.add('is-visible');
 
-      const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      if (!whatsappWindow && whatsappFallback) {
-        whatsappFallback.focus();
-      }
+      openWhatsappLink(whatsappUrl);
     });
   }
 

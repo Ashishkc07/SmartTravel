@@ -61,7 +61,7 @@
             with worldwide flight ticketing, visa support, international transfers, and full-service creative &amp; web studio work.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="services.html">Explore Services →</a>
+            <a class="btn btn-primary" href="#flight-inquiry">Request Flight Quote ✈</a>
             <a class="btn btn-outline" href="rates.html">Check Live Rates ↗</a>
           </div>
           <div class="hero-note">✓ Dedicated support in Lisbon · Fast response on WhatsApp &amp; in person</div>
@@ -109,6 +109,93 @@
         </div>
       </div>
     </div>
+
+    <section class="flight-inquiry" id="flight-inquiry" aria-labelledby="flight-inquiry-heading">
+      <div class="container">
+        <div class="flight-panel">
+          <div class="flight-panel-head">
+            <div>
+              <span class="kicker">INSTANT FLIGHT QUOTE</span>
+              <h2 id="flight-inquiry-heading">Ask about flight availability &amp; fares</h2>
+              <p>Enter your route, travel dates, number of passengers, and children&apos;s ages to send your inquiry straight to WhatsApp.</p>
+            </div>
+            <div class="flight-trip-tabs" role="tablist" aria-label="Select trip type">
+              <button class="trip-tab is-active" type="button" role="tab" aria-selected="true" data-trip-type="Round-trip">Round-trip</button>
+              <button class="trip-tab" type="button" role="tab" aria-selected="false" data-trip-type="One-way">One-way</button>
+              <button class="trip-tab" type="button" role="tab" aria-selected="false" data-trip-type="Multi-city">Multi-city</button>
+            </div>
+          </div>
+
+          <form class="flight-form" id="flightInquiryForm">
+            <input type="hidden" id="flightTripType" name="tripType" value="Round-trip">
+
+            <div class="flight-route-row">
+              <div class="field">
+                <label for="flightFrom">FROM (ORIGIN CITY / AIRPORT)</label>
+                <input id="flightFrom" name="from" required placeholder="e.g. Lisbon (LIS)">
+              </div>
+              <button class="swap-route-btn" id="swapRouteBtn" type="button" aria-label="Swap departure and destination">⇄</button>
+              <div class="field">
+                <label for="flightTo">TO (DESTINATION CITY / AIRPORT)</label>
+                <input id="flightTo" name="to" required placeholder="e.g. Kathmandu (KTM)">
+              </div>
+            </div>
+
+            <div class="flight-fields-grid">
+              <div class="field">
+                <label for="flightDepartDate">DEPARTURE DATE</label>
+                <input id="flightDepartDate" name="departDate" type="date" required>
+              </div>
+              <div class="field" id="flightReturnWrap">
+                <label for="flightReturnDate">RETURN DATE</label>
+                <input id="flightReturnDate" name="returnDate" type="date">
+              </div>
+              <div class="field">
+                <label for="flightAdults">ADULTS (12+ YRS)</label>
+                <input id="flightAdults" name="adults" type="number" min="1" max="15" value="1" required inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="flightKids">KIDS / INFANTS (UNDER 12)</label>
+                <input id="flightKids" name="kids" type="number" min="0" max="10" value="0" inputmode="numeric">
+              </div>
+            </div>
+
+            <div class="kids-ages-box" id="kidsAgesBox" hidden>
+              <div class="kids-ages-head">
+                <strong>Ages of children / infants at time of travel</strong>
+                <span>Airline child &amp; infant discounts depend on exact ages</span>
+              </div>
+              <div class="kids-ages-grid" id="flightKidsAgesGrid"></div>
+            </div>
+
+            <div class="flight-contact-grid">
+              <div class="field">
+                <label for="flightName">YOUR NAME</label>
+                <input id="flightName" name="name" required placeholder="e.g. Sita Gurung">
+              </div>
+              <div class="field">
+                <label for="flightPhone">PHONE / WHATSAPP</label>
+                <input id="flightPhone" name="phone" required placeholder="e.g. +351 920 100 670">
+              </div>
+              <div class="field">
+                <label for="flightNotes">CABIN / BAGGAGE / NOTES</label>
+                <input id="flightNotes" name="notes" placeholder="e.g. Economy, flexible +/- 2 days, extra bag">
+              </div>
+            </div>
+
+            <div class="flight-submit-row">
+              <div class="formnote">Opens WhatsApp (+351 920 100 670) with your complete flight details pre-filled.</div>
+              <button class="btn btn-primary" type="submit">Send Flight Inquiry on WhatsApp →</button>
+            </div>
+
+            <div class="formstatus" id="flightFormStatus" role="status" aria-live="polite">
+              <div>Your flight inquiry is ready for WhatsApp. If it did not open automatically, tap below:</div>
+              <a class="whatsapp-link" id="flightWhatsappFallback" href="https://wa.me/351920100670" target="_blank" rel="noopener">Open Flight Inquiry in WhatsApp ↗</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
 
     <section class="highlights-strip" aria-label="Smart Travel key highlights">
       <div class="container highlights-grid">

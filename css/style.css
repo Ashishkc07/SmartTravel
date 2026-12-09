@@ -1899,6 +1899,174 @@ section {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Home Page Flight Inquiry Section */
+.flight-inquiry {
+  background: linear-gradient(180deg, #f3f8fe 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.flight-panel {
+  max-width: 1020px;
+  margin: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
+
+.flight-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.flight-panel-head h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  color: var(--navy2);
+  margin: 8px 0 6px;
+  line-height: 1.2;
+}
+
+.flight-panel-head p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.flight-trip-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  background: #eaf1f8;
+  border-radius: 12px;
+  flex-wrap: wrap;
+}
+
+.trip-tab {
+  border: 0;
+  background: transparent;
+  color: #344462;
+  border-radius: 8px;
+  padding: 9px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.trip-tab:hover {
+  color: var(--navy);
+}
+
+.trip-tab.is-active {
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 3px 10px rgba(16, 47, 128, 0.12);
+}
+
+.flight-form {
+  display: grid;
+  gap: 18px;
+}
+
+.flight-route-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.swap-route-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--sky);
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s var(--ease-out), background 0.2s ease, border-color 0.2s ease;
+}
+
+.swap-route-btn:hover {
+  background: #d7f5f8;
+  border-color: var(--teal);
+  transform: rotate(180deg);
+}
+
+.flight-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.flight-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 14px;
+}
+
+.field.is-disabled {
+  opacity: 0.55;
+}
+
+.kids-ages-box {
+  background: #f5fbfd;
+  border: 1px solid #d5eef2;
+  border-radius: 16px;
+  padding: 16px 18px;
+  animation: statusIn 0.25s var(--ease-out) both;
+}
+
+.kids-ages-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.kids-ages-head strong {
+  font-size: 12px;
+  color: var(--navy);
+}
+
+.kids-ages-head span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.kids-ages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.flight-submit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.flight-submit-row .formnote {
+  margin: 0;
+  max-width: 500px;
+}
+
 .whatsapp-link {
   display: inline-flex;
   margin-top: 9px;
@@ -2342,8 +2510,24 @@ footer {
   .copyright {
     flex-direction: column;
   }
-  .formbox {
+  .formbox,
+  .flight-panel {
     padding: 22px;
+  }
+  .flight-route-row {
+    grid-template-columns: 1fr;
+  }
+  .swap-route-btn {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+  .swap-route-btn:hover {
+    transform: rotate(270deg);
+  }
+  .flight-fields-grid,
+  .flight-contact-grid,
+  .kids-ages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .floating-actions {
     right: 14px;
@@ -2359,6 +2543,9 @@ footer {
   .highlights-grid,
   .milestone-grid,
   .formgrid,
+  .flight-fields-grid,
+  .flight-contact-grid,
+  .kids-ages-grid,
   .checklist {
     grid-template-columns: 1fr;
   }
