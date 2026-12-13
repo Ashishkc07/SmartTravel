@@ -69,16 +69,11 @@
   }
 
   function setSession(user) {
-    const allowed = user && user.email && user.email.toLowerCase() === cfg.ownerEmail.toLowerCase();
-    loginPanel.hidden = !!allowed;
-    dashboard.hidden = !allowed;
-    if (user && !allowed) {
-      db.auth.signOut();
-      say('This email is not authorised for owner access.', true);
-      return;
-    }
-    if (allowed) {
-      $('signedInAs').textContent = user.email;
+    const signedIn = Boolean(user && user.id);
+    loginPanel.hidden = signedIn;
+    dashboard.hidden = !signedIn;
+    if (signedIn) {
+      $('signedInAs').textContent = user.email || 'Authorised session';
       say('Signed in.');
       loadRates();
     }
@@ -121,8 +116,8 @@
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const user = (await db.auth.getUser()).data.user;
-    if (!user || user.email.toLowerCase() !== cfg.ownerEmail.toLowerCase()) {
-      say('Please sign in with the authorised owner account.', true);
+    if (!user) {
+      say('Please sign in with an authorised owner account.', true);
       return;
     }
     const val = id => $(id).value;

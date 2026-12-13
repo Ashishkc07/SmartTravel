@@ -49,3 +49,17 @@ main {
 @media (prefers-reduced-motion: reduce) {
   main, .filters button, .article { animation: none !important; transition: none !important; }
 }
+.retry-btn {
+  margin-top: 12px;
+  border: 1px solid #d9e4ee;
+  background: #102f80;
+  color: #fff;
+  border-radius: 8px;
+  padding: 9px 16px;
+  min-height: 40px;
+  font: 700 12px Montserrat, Arial, sans-serif;
+  cursor: pointer;
+}
+.retry-btn:hover {
+  background: #0a205b;
+}

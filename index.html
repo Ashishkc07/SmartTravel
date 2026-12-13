@@ -4,16 +4,77 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102f80">
-  <title>Smart Travel &amp; Money Transfer | Lisbon, Portugal</title>
-  <meta name="description" content="Smart Travel &amp; Money Transfer in Lisbon — worldwide flight ticketing, visa support, international money transfers, immigration news, and creative studio services.">
-  <meta property="og:title" content="Smart Travel &amp; Money Transfer | Lisbon, Portugal">
-  <meta property="og:description" content="Worldwide flight ticketing, international money transfers, live exchange rates, immigration news, and creative studio services in Lisbon.">
+  <title>Smart Travel &amp; Money Transfer | Lisbon Flights &amp; Remittance</title>
+  <meta name="description" content="Lisbon travel and money transfer desk since 2015: worldwide flights (LIS to KTM), live EUR remittance payouts, visa help, and Portugal immigration news.">
+  <meta property="og:title" content="Smart Travel &amp; Money Transfer | Lisbon Flights &amp; Remittance">
+  <meta property="og:description" content="Worldwide flight ticketing, transparent EUR money transfers, and trilingual Portugal immigration news from our Lisbon office.">
+  <meta property="og:site_name" content="Smart Travel &amp; Money Transfer">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Smart Travel &amp; Money Transfer | Lisbon Flights &amp; Remittance">
+  <meta name="twitter:description" content="Book international flights, check live EUR exchange rates, and read Portugal immigration updates in EN, नेपाली, and Português.">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="pt" href="./immigration.html">
+  <link rel="alternate" hreflang="ne" href="./immigration.html">
+  <link rel="alternate" hreflang="x-default" href="./">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261209g">
+  <link rel="stylesheet" href="css/style.css?v=20261209h">
   <link rel="stylesheet" href="css/immigration-promo.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["TravelAgency", "FinancialService", "LocalBusiness"],
+        "name": "Smart Travel & Money Transfer",
+        "description": "Worldwide flight ticketing, visa documentation guidance, and international EUR money transfers in Lisbon, Portugal since 2015.",
+        "foundingDate": "2015",
+        "telephone": "+351 920 100 670",
+        "email": "importancianotoria@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "R. do Arco da Graça 35",
+          "postalCode": "1150-049",
+          "addressLocality": "Lisboa",
+          "addressCountry": "PT"
+        },
+        "availableLanguage": ["English", "Nepali", "Portuguese"],
+        "areaServed": ["PT", "NP", "IN", "PK", "BD", "US", "GB"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does booking a flight with Smart Travel work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Share your route, travel dates, adults, and children's ages via our inquiry form or WhatsApp (+351 920 100 670). Our Lisbon team checks live airline fares, baggage rules, and transit requirements before confirming."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do you ask for children's and infants' exact ages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Airlines apply different pricing and seating rules for infants under 2 years and children aged 2 to 11. Exact travel ages ensure accurate family fare quotes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Smart Travel also handle international money transfers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Check daily indicative EUR payout rates on our Live Rates page for Nepal, India, Pakistan, Bangladesh, USA, and the UK before confirming in Lisbon or on WhatsApp."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="home-page">
   <div class="topbar">
@@ -90,21 +151,21 @@
           <div class="trusticon">✈</div>
           <div>
             <b>Flights &amp; Visas</b>
-            <span>Worldwide routes &amp; documentation</span>
+            <span>Worldwide routes, PNR &amp; baggage clarity</span>
           </div>
         </div>
         <div class="trustitem">
           <div class="trusticon">💶</div>
           <div>
             <b>Money Transfers</b>
-            <span>Transparent EUR payout corridors</span>
+            <span>Daily EUR payout rates &amp; transparent fees</span>
           </div>
         </div>
         <div class="trustitem">
-          <div class="trusticon">🎨</div>
+          <div class="trusticon">🛂</div>
           <div>
-            <b>Creative &amp; Web Studio</b>
-            <span>Photo, video, design &amp; websites</span>
+            <b>Lisbon Counter &amp; AIMA Desk</b>
+            <span>In-person guidance · EN / नेपाली / PT</span>
           </div>
         </div>
       </div>
@@ -189,14 +250,33 @@
             </div>
 
             <div class="formstatus" id="flightFormStatus" role="status" aria-live="polite">
-              <div class="formstatus-title">Your flight inquiry is ready to send on WhatsApp:</div>
+              <div class="formstatus-title">Your flight inquiry is ready to send:</div>
               <pre class="formstatus-preview" id="flightSummaryPreview"></pre>
               <div class="formstatus-actions">
                 <a class="btn btn-primary" id="flightWhatsappFallback" href="https://wa.me/351920100670" target="_blank" rel="noopener noreferrer">Open WhatsApp Now ↗</a>
+                <a class="btn btn-ghost-dark" id="flightEmailFallback" href="mailto:importancianotoria@gmail.com">Send via Email ✉</a>
                 <button class="btn btn-ghost-dark" id="copyFlightBtn" type="button">Copy Flight Details</button>
               </div>
             </div>
           </form>
+        </div>
+
+        <div class="expect-strip" aria-label="How booking and transfers work">
+          <div class="expect-item">
+            <span class="expect-step">01 · QUOTE BEFORE TICKETING</span>
+            <strong>Full fare, baggage &amp; transit rules first</strong>
+            <p>No ticket or PNR is issued until you review the airline breakdown, baggage allowance, and transit visa rules.</p>
+          </div>
+          <div class="expect-item">
+            <span class="expect-step">02 · TRANSPARENT REMITTANCE</span>
+            <strong>Live EUR rate, fee &amp; delivery timing</strong>
+            <p>We confirm payout amount, fee (€), ID requirements, and bank, wallet, or cash pickup timing upfront.</p>
+          </div>
+          <div class="expect-item">
+            <span class="expect-step">03 · WRITTEN HAND-OFF</span>
+            <strong>WhatsApp, Email or Lisbon Counter</strong>
+            <p>Send your pre-filled summary on WhatsApp, save a written copy via email, or visit R. do Arco da Gra&ccedil;a 35.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -322,10 +402,11 @@
             <div class="formnote">Opens Creative Studio WhatsApp (+351 920 050 017) with your request ready.</div>
 
             <div class="formstatus" id="mobilePhotoStatus" role="status" aria-live="polite">
-              <div class="formstatus-title">Your photography inquiry is ready on WhatsApp:</div>
+              <div class="formstatus-title">Your photography inquiry is ready to send:</div>
               <pre class="formstatus-preview" id="mobilePhotoPreview"></pre>
               <div class="formstatus-actions">
                 <a class="btn btn-primary" id="mobilePhotoWhatsappFallback" href="https://wa.me/351920050017" target="_blank" rel="noopener noreferrer">Open WhatsApp Now ↗</a>
+                <a class="btn btn-ghost-dark" id="mobilePhotoEmailFallback" href="mailto:importancianotoria@gmail.com">Send via Email ✉</a>
                 <button class="btn btn-ghost-dark" id="copyMobilePhotoBtn" type="button">Copy Details</button>
               </div>
             </div>
@@ -479,15 +560,15 @@
           <article class="gateway-card">
             <div>
               <div class="gateway-top">
-                <div class="serviceicon">👥</div>
-                <span class="gateway-num">04 / TEAM &amp; STORY</span>
+                <div class="serviceicon">🎨</div>
+                <span class="gateway-num">04 / PARTNER CREATIVE STUDIO</span>
               </div>
-              <h3>Leadership, Story &amp; Studio Portfolio</h3>
-              <p>Learn how Smart Travel started in 2015, meet Managing Director Mr. Narayan Chhetri and Creative Director Mr. Ashish Khatri KC, and inspect studio work.</p>
+              <h3>Team &amp; Dedicated Creative Studio</h3>
+              <p>Meet Managing Director Mr. Narayan Chhetri and Creative Director Mr. Ashish Khatri KC, or open the standalone photography, branding &amp; web portfolio.</p>
             </div>
             <div class="gateway-top">
-              <span class="gateway-meta">Meet the team &amp; portfolio</span>
-              <a class="gateway-action" href="team.html">Meet Our Team →</a>
+              <span class="gateway-meta">Separate studio portfolio</span>
+              <a class="gateway-action" href="portfolio.html">Open Studio Portfolio →</a>
             </div>
           </article>
         </div>
@@ -895,7 +976,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="js/supabase-config.js" defer></script>
-  <script src="js/script.js?v=20261209g" defer></script>
-  <script src="js/mobile-home.js?v=20261209g" defer></script>
+  <script src="js/script.js?v=20261209h" defer></script>
+  <script src="js/mobile-home.js?v=20261209h" defer></script>
 </body>
 </html>

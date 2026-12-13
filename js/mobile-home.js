@@ -1,8 +1,9 @@
-/* Mobile Home Enhancements: live exchange rates, immigration news & photography WhatsApp enquiry */
+/* Mobile Home Enhancements: live exchange rates, immigration news & photography WhatsApp/Email enquiry */
 (() => {
   'use strict';
 
   const CREATIVE_WHATSAPP_NUMBER = '351920050017';
+  const BUSINESS_EMAIL = 'importancianotoria@gmail.com';
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cfg = window.SMART_TRAVEL_SUPABASE;
@@ -15,6 +16,12 @@
     !cfg.publishableKey.startsWith('YOUR_');
 
   const db = canUseSupabase ? window.supabase.createClient(cfg.url, cfg.publishableKey) : null;
+
+  const withTimeout = (promise, ms = 8000) =>
+    Promise.race([
+      promise,
+      new Promise((_, reject) => setTimeout(() => reject(new Error('Request timed out')), ms))
+    ]);
 
   // 1. Mobile Live Exchange Rates + Quick EUR Calculator
   const ratesListEl = document.getElementById('mobileRatesList');
@@ -54,75 +61,98 @@
     if (calcAmountEl) calcAmountEl.addEventListener('input', updateMobileCalc);
     if (calcCurrencyEl) calcCurrencyEl.addEventListener('change', updateMobileCalc);
 
-    const showRatesFallback = (msg) => {
+    const showRatesFallback = (msg, allowRetry = false) => {
       ratesListEl.innerHTML = '';
       const box = document.createElement('div');
       box.className = 'mobile-loading-box';
-      box.textContent = msg;
+      const p = document.createElement('p');
+      p.textContent = msg;
+      box.appendChild(p);
+      if (allowRetry) {
+        const retryBtn = document.createElement('button');
+        retryBtn.type = 'button';
+        retryBtn.className = 'mobile-retry-btn';
+        retryBtn.textContent = 'Retry Rates';
+        retryBtn.addEventListener('click', loadMobileRates);
+        box.appendChild(retryBtn);
+      }
       ratesListEl.appendChild(box);
-      if (ratesUpdatedEl) ratesUpdatedEl.textContent = 'Confirm live rate on WhatsApp';
+      if (ratesUpdatedEl) ratesUpdatedEl.textContent = 'Indicative desk rates · Confirm live rate on WhatsApp';
       updateMobileCalc();
     };
 
-    if (!db) {
-      showRatesFallback('Live exchange rates are ready on the Rates page or via WhatsApp.');
-    } else {
-      db.from('exchange_rates')
-        .select('destination_country,payout_currency,exchange_rate,fee,updated_at,valid_until')
-        .eq('is_published', true)
-        .gt('valid_until', new Date().toISOString())
-        .order('destination_country')
-        .then(({ data, error }) => {
-          if (error || !data || !data.length) {
-            showRatesFallback('No exchange rates currently published. Confirm today’s rate on WhatsApp.');
-            return;
-          }
+    const loadMobileRates = async () => {
+      if (!db) {
+        showRatesFallback('Live exchange rates are ready on the Rates page or via WhatsApp.');
+        return;
+      }
+      if (ratesUpdatedEl) ratesUpdatedEl.textContent = 'Checking latest published rates…';
+      try {
+        const { data, error } = await withTimeout(
+          db
+            .from('exchange_rates')
+            .select('destination_country,payout_currency,exchange_rate,fee,updated_at,valid_until')
+            .eq('is_published', true)
+            .gt('valid_until', new Date().toISOString())
+            .order('destination_country'),
+          8000
+        );
 
-          loadedRates = data;
-          ratesListEl.innerHTML = '';
+        if (error) {
+          showRatesFallback('Unable to load exchange rates right now. Tap retry or confirm on WhatsApp.', true);
+          return;
+        }
+        if (!data || !data.length) {
+          showRatesFallback('No exchange rates currently published. Confirm today’s rate on WhatsApp.', true);
+          return;
+        }
 
-          data.forEach((rate) => {
-            const info = flags[rate.payout_currency] || [rate.destination_country, ''];
-            const row = document.createElement('div');
-            row.className = 'mobile-rate-row';
+        loadedRates = data;
+        ratesListEl.innerHTML = '';
 
-            const left = document.createElement('div');
-            left.className = 'mobile-rate-left';
-            const title = document.createElement('strong');
-            title.textContent = `${info[1]} ${rate.destination_country || info[0]}`.trim();
-            const sub = document.createElement('span');
-            sub.textContent = `Payout: ${rate.payout_currency}`;
-            left.append(title, sub);
+        data.forEach((rate) => {
+          const info = flags[rate.payout_currency] || [rate.destination_country, ''];
+          const row = document.createElement('div');
+          row.className = 'mobile-rate-row';
 
-            const right = document.createElement('div');
-            right.className = 'mobile-rate-right';
-            const val = document.createElement('strong');
-            val.textContent = Number(rate.exchange_rate).toLocaleString(undefined, { maximumFractionDigits: 4 });
-            const per = document.createElement('span');
-            per.textContent =
-              rate.fee != null && Number(rate.fee) > 0
-                ? `per €1 · Fee €${Number(rate.fee).toFixed(2)}`
-                : 'per €1';
-            right.append(val, per);
+          const left = document.createElement('div');
+          left.className = 'mobile-rate-left';
+          const title = document.createElement('strong');
+          title.textContent = `${info[1]} ${rate.destination_country || info[0]}`.trim();
+          const sub = document.createElement('span');
+          sub.textContent = `Payout: ${rate.payout_currency}`;
+          left.append(title, sub);
 
-            row.append(left, right);
-            ratesListEl.appendChild(row);
-          });
+          const right = document.createElement('div');
+          right.className = 'mobile-rate-right';
+          const val = document.createElement('strong');
+          val.textContent = Number(rate.exchange_rate).toLocaleString(undefined, { maximumFractionDigits: 4 });
+          const per = document.createElement('span');
+          per.textContent =
+            rate.fee != null && Number(rate.fee) > 0
+              ? `per €1 · Fee €${Number(rate.fee).toFixed(2)}`
+              : 'per €1';
+          right.append(val, per);
 
-          if (calcCurrencyEl && !data.some((r) => r.payout_currency === calcCurrencyEl.value) && data[0]) {
-            calcCurrencyEl.value = data[0].payout_currency;
-          }
-          updateMobileCalc();
-
-          const latest = data.map((r) => new Date(r.updated_at)).sort((a, b) => b - a)[0];
-          if (ratesUpdatedEl && latest && !Number.isNaN(latest.getTime())) {
-            ratesUpdatedEl.textContent = `Updated ${latest.toLocaleDateString()} · Indicative EUR rates`;
-          }
-        })
-        .catch(() => {
-          showRatesFallback('Could not load exchange rates right now. Confirm live pricing on WhatsApp.');
+          row.append(left, right);
+          ratesListEl.appendChild(row);
         });
-    }
+
+        if (calcCurrencyEl && !data.some((r) => r.payout_currency === calcCurrencyEl.value) && data[0]) {
+          calcCurrencyEl.value = data[0].payout_currency;
+        }
+        updateMobileCalc();
+
+        const latest = data.map((r) => new Date(r.updated_at)).sort((a, b) => b - a)[0];
+        if (ratesUpdatedEl && latest && !Number.isNaN(latest.getTime())) {
+          ratesUpdatedEl.textContent = `Indicative EUR rates · Updated ${latest.toLocaleDateString()}`;
+        }
+      } catch (_err) {
+        showRatesFallback('Rate request timed out. Tap retry or confirm live pricing on WhatsApp.', true);
+      }
+    };
+
+    loadMobileRates();
   }
 
   // 2. Mobile Immigration News Feed (EN / नेपाली / PT)
@@ -132,20 +162,45 @@
   if (newsListEl) {
     let loadedArticles = [];
     let currentLang = 'en';
+    let newsFailed = false;
 
-    const emptyCopy = {
-      en: 'No immigration news published yet. Visit the Immigration News desk or official AIMA portal.',
-      ne: 'अहिलेसम्म कुनै अध्यागमन समाचार प्रकाशित भएको छैन। कृपया समाचार पृष्ठ वा आधिकारिक AIMA वेबसाइट हेर्नुहोस्।',
-      pt: 'Ainda não existem notícias publicadas. Visite o portal de notícias ou o site oficial da AIMA.'
+    const copyMap = {
+      en: {
+        empty: 'No immigration news published yet. Visit the Immigration News desk or official AIMA portal.',
+        error: 'Could not load immigration news right now. Tap retry or visit the official AIMA portal.',
+        retry: 'Retry News'
+      },
+      ne: {
+        empty: 'अहिलेसम्म कुनै अध्यागमन समाचार प्रकाशित भएको छैन। कृपया समाचार पृष्ठ वा आधिकारिक AIMA वेबसाइट हेर्नुहोस्।',
+        error: 'अध्यागमन समाचार लोड हुन सकेन। तल पुन: प्रयास गर्नुहोस् वा आधिकारिक AIMA वेबसाइट हेर्नुहोस्।',
+        retry: 'पुन: प्रयास गर्नुहोस्'
+      },
+      pt: {
+        empty: 'Ainda não existem notícias publicadas. Visite o portal de notícias ou o site oficial da AIMA.',
+        error: 'Não foi possível carregar as notícias agora. Tente novamente ou consulte o site oficial da AIMA.',
+        retry: 'Tentar novamente'
+      }
     };
 
     const renderMobileNews = () => {
       newsListEl.innerHTML = '';
-      if (!loadedArticles.length) {
-        const empty = document.createElement('div');
-        empty.className = 'mobile-loading-box';
-        empty.textContent = emptyCopy[currentLang] || emptyCopy.en;
-        newsListEl.appendChild(empty);
+      const messages = copyMap[currentLang] || copyMap.en;
+
+      if (newsFailed || !loadedArticles.length) {
+        const box = document.createElement('div');
+        box.className = 'mobile-loading-box';
+        const p = document.createElement('p');
+        p.textContent = newsFailed ? messages.error : messages.empty;
+        box.appendChild(p);
+        if (newsFailed && db) {
+          const retryBtn = document.createElement('button');
+          retryBtn.type = 'button';
+          retryBtn.className = 'mobile-retry-btn';
+          retryBtn.textContent = messages.retry;
+          retryBtn.addEventListener('click', loadMobileNews);
+          box.appendChild(retryBtn);
+        }
+        newsListEl.appendChild(box);
         return;
       }
 
@@ -177,6 +232,37 @@
       });
     };
 
+    const loadMobileNews = async () => {
+      newsFailed = false;
+      newsListEl.innerHTML = '<div class="mobile-loading-box">Loading latest immigration news…</div>';
+      if (!db) {
+        renderMobileNews();
+        return;
+      }
+      try {
+        const { data, error } = await withTimeout(
+          db
+            .from('immigration_articles')
+            .select('category,title,excerpt,source_name,source_url,published_at,is_featured')
+            .eq('is_published', true)
+            .order('is_featured', { ascending: false })
+            .order('published_at', { ascending: false })
+            .limit(4),
+          8000
+        );
+        if (error) {
+          newsFailed = true;
+          renderMobileNews();
+          return;
+        }
+        loadedArticles = data || [];
+        renderMobileNews();
+      } catch (_err) {
+        newsFailed = true;
+        renderMobileNews();
+      }
+    };
+
     langButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         currentLang = btn.dataset.mobileNewsLang || 'en';
@@ -189,35 +275,16 @@
       });
     });
 
-    if (!db) {
-      renderMobileNews();
-    } else {
-      db.from('immigration_articles')
-        .select('category,title,excerpt,source_name,source_url,published_at,is_featured')
-        .eq('is_published', true)
-        .order('is_featured', { ascending: false })
-        .order('published_at', { ascending: false })
-        .limit(4)
-        .then(({ data, error }) => {
-          if (error) {
-            renderMobileNews();
-            return;
-          }
-          loadedArticles = data || [];
-          renderMobileNews();
-        })
-        .catch(() => {
-          renderMobileNews();
-        });
-    }
+    loadMobileNews();
   }
 
-  // 3. Mobile Photography & Creative Studio Contact Form -> Creative WhatsApp (+351 920 050 017)
+  // 3. Mobile Photography & Creative Studio Contact Form -> WhatsApp (+351 920 050 017) + Email Fallback
   const photoForm = document.getElementById('mobilePhotoForm');
   if (photoForm) {
     const photoStatus = document.getElementById('mobilePhotoStatus');
     const photoPreview = document.getElementById('mobilePhotoPreview');
     const photoFallback = document.getElementById('mobilePhotoWhatsappFallback');
+    const photoEmailFallback = document.getElementById('mobilePhotoEmailFallback');
     const copyPhotoBtn = document.getElementById('copyMobilePhotoBtn');
     let lastPhotoMessage = '';
 
@@ -271,9 +338,11 @@
 
       lastPhotoMessage = lines.join('\n');
       const whatsappUrl = `https://wa.me/${CREATIVE_WHATSAPP_NUMBER}?text=${encodeURIComponent(lastPhotoMessage)}`;
+      const emailUrl = `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(`Creative Studio Inquiry: ${service}`)}&body=${encodeURIComponent(lastPhotoMessage)}`;
 
       if (photoPreview) photoPreview.textContent = lastPhotoMessage;
       if (photoFallback) photoFallback.href = whatsappUrl;
+      if (photoEmailFallback) photoEmailFallback.href = emailUrl;
       if (photoStatus) {
         photoStatus.classList.add('is-visible');
         photoStatus.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });

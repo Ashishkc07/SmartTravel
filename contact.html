@@ -7,12 +7,32 @@
   <title>Contact &amp; Lisbon Office | Smart Travel &amp; Money Transfer</title>
   <meta name="description" content="Contact Smart Travel &amp; Money Transfer in Lisbon at R. do Arco da Graça 35, WhatsApp +351 920 100 670 / +351 920 050 017, or email importancianotoria@gmail.com.">
   <meta property="og:title" content="Contact &amp; Lisbon Office | Smart Travel &amp; Money Transfer">
-  <meta property="og:description" content="Send a direct WhatsApp enquiry or visit our office in central Lisbon, Portugal.">
+  <meta property="og:description" content="Send a direct WhatsApp or email enquiry, or visit our office in central Lisbon, Portugal.">
+  <meta property="og:site_name" content="Smart Travel &amp; Money Transfer">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact &amp; Lisbon Office | Smart Travel &amp; Money Transfer">
+  <meta name="twitter:description" content="Visit our Lisbon counter or send a direct flight, transfer, or creative studio enquiry.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261209e">
+  <link rel="stylesheet" href="css/style.css?v=20261209h">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["TravelAgency", "LocalBusiness"],
+    "name": "Smart Travel & Money Transfer",
+    "telephone": "+351 920 100 670",
+    "email": "importancianotoria@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. do Arco da Graça 35",
+      "postalCode": "1150-049",
+      "addressLocality": "Lisboa",
+      "addressCountry": "PT"
+    }
+  }
+  </script>
 </head>
 <body>
   <div class="topbar">
@@ -142,10 +162,11 @@
               <button class="btn btn-primary" id="enquirySubmitBtn" type="submit">Send on WhatsApp →</button>
               <div class="formnote">Opens WhatsApp with your enquiry pre-filled so we can reply right away.</div>
               <div class="formstatus" id="formStatus" role="status" aria-live="polite">
-                <div class="formstatus-title">Your enquiry is ready to send on WhatsApp:</div>
+                <div class="formstatus-title">Your enquiry is ready to send:</div>
                 <pre class="formstatus-preview" id="enquirySummaryPreview"></pre>
                 <div class="formstatus-actions">
                   <a class="btn btn-primary" id="whatsappFallback" href="https://wa.me/351920100670" target="_blank" rel="noopener noreferrer">Open WhatsApp Now ↗</a>
+                  <a class="btn btn-ghost-dark" id="enquiryEmailFallback" href="mailto:importancianotoria@gmail.com">Send via Email ✉</a>
                   <button class="btn btn-ghost-dark" id="copyEnquiryBtn" type="button">Copy Message</button>
                 </div>
               </div>
@@ -217,6 +238,6 @@
     <button class="floating-action back-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
   </div>
 
-  <script src="js/script.js?v=20261209e" defer></script>
+  <script src="js/script.js?v=20261209h" defer></script>
 </body>
 </html>

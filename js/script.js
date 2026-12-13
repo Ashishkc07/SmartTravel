@@ -4,6 +4,7 @@
 
   const WHATSAPP_NUMBER = '351920100670';
   const CREATIVE_WHATSAPP_NUMBER = '351920050017';
+  const BUSINESS_EMAIL = 'importancianotoria@gmail.com';
   const CREATIVE_SERVICES = new Set([
     'Graphic designing',
     'Photography',
@@ -323,7 +324,10 @@
         tab.setAttribute('aria-selected', String(active));
       });
       const isOneWay = type === 'One-way';
-      if (returnWrap) returnWrap.classList.toggle('is-disabled', isOneWay);
+      if (returnWrap) {
+        returnWrap.hidden = isOneWay;
+        returnWrap.classList.toggle('is-disabled', isOneWay);
+      }
       if (returnInput) {
         returnInput.disabled = isOneWay;
         if (isOneWay) returnInput.value = '';
@@ -466,8 +470,11 @@
 
       lastFlightMessage = lines.join('\n');
       const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lastFlightMessage)}`;
+      const emailUrl = `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(`Flight Quote Inquiry: ${from} to ${to}`)}&body=${encodeURIComponent(lastFlightMessage)}`;
+      const flightEmailFallback = document.getElementById('flightEmailFallback');
       if (flightSummaryPreview) flightSummaryPreview.textContent = lastFlightMessage;
       if (flightFallback) flightFallback.href = whatsappUrl;
+      if (flightEmailFallback) flightEmailFallback.href = emailUrl;
       if (flightStatus) {
         flightStatus.classList.add('is-visible');
         flightStatus.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
@@ -520,8 +527,11 @@
 
       const targetWhatsapp = CREATIVE_SERVICES.has(service) ? CREATIVE_WHATSAPP_NUMBER : WHATSAPP_NUMBER;
       const whatsappUrl = `https://wa.me/${targetWhatsapp}?text=${encodeURIComponent(lastEnquiryMessage)}`;
+      const emailUrl = `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(`Smart Travel Enquiry: ${service || 'General'}`)}&body=${encodeURIComponent(lastEnquiryMessage)}`;
+      const enquiryEmailFallback = document.getElementById('enquiryEmailFallback');
       if (enquirySummaryPreview) enquirySummaryPreview.textContent = lastEnquiryMessage;
       if (whatsappFallback) whatsappFallback.href = whatsappUrl;
+      if (enquiryEmailFallback) enquiryEmailFallback.href = emailUrl;
       if (formStatus) {
         formStatus.classList.add('is-visible');
         formStatus.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });

@@ -53,8 +53,8 @@
   $('articleForm').addEventListener('submit', async e => {
     e.preventDefault();
     const u = await user();
-    if (!u || u.email.toLowerCase() !== cfg.ownerEmail.toLowerCase()) {
-      say('Please sign in with the authorised owner account.', true);
+    if (!u) {
+      say('Please sign in with an authorised owner account.', true);
       return;
     }
     const payload = {
@@ -89,7 +89,7 @@
 
   async function load() {
     const u = await user();
-    if (!u || u.email.toLowerCase() !== cfg.ownerEmail.toLowerCase()) return;
+    if (!u) return;
     const { data, error } = await db
       .from('immigration_articles')
       .select('*')
