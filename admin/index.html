@@ -17,13 +17,14 @@
       <nav class="admin-nav-links" aria-label="Quick site links">
         <a href="../rates.html">Live Exchange Rates ↗</a>
         <a href="../immigration.html">Immigration News ↗</a>
+        <a href="../date-converter.html">Nepali Calendar ↗</a>
       </nav>
     </div>
 
     <section class="admin-card">
       <div class="brandline">SMART TRAVEL <span>OWNER ADMIN PANEL</span></div>
       <h1>Smart Travel Admin Panel</h1>
-      <p class="intro">Sign in with the authorised owner account to post and update exchange rates or immigration news.</p>
+      <p class="intro">Sign in with the authorised owner account to manage exchange rates, immigration news, and Nepali calendar community events.</p>
 
       <p id="status" class="status" role="status" aria-live="polite"></p>
 
@@ -47,6 +48,7 @@
         <div class="admin-tabs" role="tablist" aria-label="Admin workspaces">
           <button type="button" class="admin-tab is-active" id="tabRates" data-admin-tab="rates" role="tab" aria-selected="true" aria-controls="ratesSection">Exchange Rates</button>
           <button type="button" class="admin-tab" id="tabNews" data-admin-tab="news" role="tab" aria-selected="false" aria-controls="newsSection">Immigration News</button>
+          <button type="button" class="admin-tab" id="tabCalendar" data-admin-tab="calendar" role="tab" aria-selected="false" aria-controls="calendarSection">Calendar Events</button>
         </div>
 
         <section id="ratesSection" class="admin-tabpanel" role="tabpanel" aria-labelledby="tabRates">
@@ -132,6 +134,47 @@
           <h2>Immigration news articles</h2>
           <div id="articlesList" class="rates-list"><p>Sign in to load articles.</p></div>
         </section>
+
+        <section id="calendarSection" class="admin-tabpanel" role="tabpanel" aria-labelledby="tabCalendar" hidden>
+          <h2 id="calEventHeading">Nepali Calendar · Community &amp; Special Events</h2>
+          <p class="intro">Post Lisbon community gatherings, cultural programs, or special holiday notices. Core Bikram Sambat conversion tables remain protected and unchanged.</p>
+          <form id="calendarEventForm" class="rate-form">
+            <input type="hidden" id="calEventId">
+            <label>Gregorian Date (AD) — auto-calculates BS<input id="calAdDate" type="date" min="1975-01-01" max="2043-04-13" required></label>
+            <label>Bikram Sambat Date (YYYY-MM-DD BS)<input id="calBsDate" type="text" placeholder="e.g. 2083-09-15" required></label>
+            <label>Event category
+              <select id="calCategory">
+                <option value="Community Event">Community Event</option>
+                <option value="Cultural Program">Cultural Program</option>
+                <option value="Public Holiday Notice">Public Holiday Notice</option>
+                <option value="Travel / Office Notice">Travel / Office Notice</option>
+              </select>
+            </label>
+            <label>Verification status
+              <select id="calVerification">
+                <option value="verified">Verified</option>
+                <option value="provisional">Provisional</option>
+              </select>
+            </label>
+            <label>Event title · English<input id="calTitleEn" required placeholder="e.g. Lisbon Tamu Lhosar Community Gathering"></label>
+            <label>Event title · नेपाली<input id="calTitleNe" placeholder="नेपाली शीर्षक (ऐच्छिक)"></label>
+            <label>Event title · Português<input id="calTitlePt" placeholder="Título em Português (opcional)"></label>
+            <label>Source / Organiser name<input id="calSourceName" required value="Smart Travel Lisbon Community Desk"></label>
+            <label>Short description · English<textarea id="calDescEn" rows="3" required placeholder="Brief event details, venue or helpful note."></textarea></label>
+            <label>Short description · नेपाली<textarea id="calDescNe" rows="3" placeholder="संक्षिप्त विवरण (ऐच्छिक)"></textarea></label>
+            <label>Short description · Português<textarea id="calDescPt" rows="3" placeholder="Descrição breve (opcional)"></textarea></label>
+            <label>Reference URL (optional)<input id="calSourceUrl" type="url" placeholder="https://smarttraveltransfer.com/..."></label>
+            <label class="check"><input id="calFeatured" type="checkbox"> Highlight this event</label>
+            <label class="check"><input id="calPublished" type="checkbox" checked> Publish on Nepali Calendar page</label>
+            <div class="form-actions">
+              <button type="submit" id="saveCalEvent">Save event</button>
+              <button type="button" class="secondary" id="clearCalEvent">Clear event form</button>
+            </div>
+          </form>
+
+          <h2>Published &amp; draft community calendar events</h2>
+          <div id="calendarEventsList" class="rates-list"><p>Sign in to load community calendar events.</p></div>
+        </section>
       </div>
     </section>
 
@@ -139,8 +182,10 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/lib/nepali-date-converter.js"></script>
   <script src="../js/supabase-config.js"></script>
   <script src="../js/admin.js"></script>
   <script src="../js/admin-immigration.js"></script>
+  <script src="../js/admin-calendar.js"></script>
 </body>
 </html>

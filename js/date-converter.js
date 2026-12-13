@@ -1,4 +1,4 @@
-/* Smart Travel & Money Transfer: Offline Trilingual Nepali Date Converter (BS <-> AD) */
+/* Smart Travel & Money Transfer: Offline Trilingual Nepali Calendar Date Converter (BS <-> AD) */
 (() => {
   'use strict';
 
@@ -52,14 +52,14 @@
 
   const UI_COPY = {
     en: {
-      docTitle: 'Nepali Date Converter (BS ↔ AD) | Smart Travel & Money Transfer',
+      docTitle: 'Nepali Calendar & Date Converter | नेपाली पात्रो · Smart Travel',
       breadcrumbHome: 'Home',
-      breadcrumbCurrent: 'Date Converter',
-      eyebrow: 'BIKRAM SAMBAT (BS) ↔ GREGORIAN (AD)',
-      pageTitle: 'Nepali Date Converter',
+      breadcrumbCurrent: 'Nepali Calendar & Date Converter',
+      eyebrow: 'NEPALI CALENDAR & DATE CONVERTER · नेपाली पात्रो',
+      pageTitle: 'Nepali Calendar & Date Converter | नेपाली पात्रो',
       pageDesc:
-        'Quickly and accurately convert dates between the Nepali Bikram Sambat (BS) calendar and the international Gregorian (AD) calendar for flights, visas, AIMA appointments, and family milestones.',
-      cardTitle: 'Date Converter',
+        'Explore the monthly Bikram Sambat (BS) calendar, public holidays, upcoming festivals in Nepal, and convert BS ↔ AD dates accurately in English, Nepali, or Portuguese.',
+      cardTitle: 'Date Converter (BS ↔ AD)',
       rangeNote: '1975–2099 BS · 1918–2043 AD',
       dirBsToAdDesc: 'Convert a Nepali Bikram Sambat (BS) date into a Gregorian (AD) date.',
       dirAdToBsDesc: 'Convert a Gregorian (AD) date into a Nepali Bikram Sambat (BS) date.',
@@ -76,8 +76,8 @@
       bsDayLabel: 'BS Day',
       adDateLabel: 'Gregorian Date (AD)',
       manualLabel: 'Or type date (YYYY-MM-DD)',
-      placeholderBs: 'YYYY-MM-DD (e.g. 2081-01-15)',
-      placeholderAd: 'YYYY-MM-DD (e.g. 2024-04-27)',
+      placeholderBs: 'YYYY-MM-DD (e.g. 2083-07-04)',
+      placeholderAd: 'YYYY-MM-DD (e.g. 2026-10-21)',
       selectPlaceholderYear: 'Year',
       selectPlaceholderMonth: 'Month',
       selectPlaceholderDay: 'Day',
@@ -86,22 +86,23 @@
       clearBtn: 'Clear',
       copyBtn: 'Copy Date',
       copiedBtn: 'Copied!',
+      showInCalBtn: 'Show Month in Calendar →',
       copiedMsg: 'Converted date copied to clipboard.',
       copyFailedMsg: 'Clipboard access blocked. Please select and copy the date above.',
-      todayBannerLabel: 'Today',
+      todayBannerLabel: 'Today in Nepal',
       bsTag: 'BS',
       adTag: 'AD',
       resultTitle: 'Converted Date',
       resultPromptMain: 'Select a date and click Convert',
-      resultPromptSub: 'Accurate Bikram Sambat ↔ Gregorian conversion ready.',
+      resultPromptSub: 'Click any day on the calendar or enter a date to convert.',
       sourceLabel: 'Input Date',
-      numericLabel: 'ISO Format',
+      numericLabel: 'ISO',
       bsMonthDaysMeta: '{days} days in {month} {year} BS',
       adLeapMeta: 'Gregorian leap year ({year})',
-      disclaimerTitle: 'General Date Conversion Notice',
+      disclaimerTitle: 'Calendar Source, Accuracy & Official Notice',
       disclaimerText:
-        'This Nepali Date Converter uses verified Bikram Sambat calendar lookup tables (1975–2099 BS / 1918–2043 AD) for general planning, travel, and personal reference. Please verify dates against official government, embassy, AIMA, or airline documents when accuracy is legally important.',
-      ctaTitle: 'Planning travel or visa paperwork between Portugal and Nepal?',
+        'Bikram Sambat ↔ Gregorian conversion runs offline from verified calendar tables (1975–2099 BS / 1918–2043 AD). Festival and holiday data (2081–2084 BS) is compiled from the open-source MIT-licensed S4NKALP Nepali Calendar API and Nepal Panchang references, with optional community announcements posted by Smart Travel. This tool is provided for general planning only and is not officially endorsed by the Government of Nepal; please verify legal deadlines, visas, and official holidays against Nepal Gazette, AIMA, embassy, or airline notices.',
+      ctaTitle: 'Planning travel, remittance, or visa paperwork between Portugal and Nepal?',
       ctaDesc: 'Share your travel dates or document questions directly with our Lisbon desk on WhatsApp.',
       ctaBtn: 'Contact Smart Travel ↗',
       errEmpty: 'Please select or enter a date before converting.',
@@ -113,14 +114,14 @@
       errLibrary: 'Date converter library failed to load. Please refresh the page.'
     },
     ne: {
-      docTitle: 'नेपाली मिति रूपान्तरण (बि.सं. ↔ ई.सं.) | Smart Travel & Money Transfer',
+      docTitle: 'नेपाली पात्रो र मिति रूपान्तरण | Nepali Calendar · Smart Travel',
       breadcrumbHome: 'गृहपृष्ठ',
-      breadcrumbCurrent: 'मिति रूपान्तरण',
-      eyebrow: 'बिक्रम संवत् (BS) ↔ ग्रेगोरियन (AD)',
-      pageTitle: 'नेपाली मिति रूपान्तरण',
+      breadcrumbCurrent: 'नेपाली पात्रो र मिति रूपान्तरण',
+      eyebrow: 'नेपाली पात्रो र मिति रूपान्तरण · NEPALI CALENDAR',
+      pageTitle: 'नेपाली पात्रो र मिति रूपान्तरण | Nepali Calendar',
       pageDesc:
-        'हवाई टिकट, भिसा प्रक्रिया, AIMA अपोइन्टमेन्ट र घरायसी योजनाका लागि नेपाली बिक्रम संवत् (BS) र अंग्रेजी ग्रेगोरियन (AD) मिति बीच छिटो र सही रूपान्तरण गर्नुहोस्।',
-      cardTitle: 'मिति रूपान्तरण',
+        'बिक्रम संवत् (BS) मासिक पात्रो, नेपालका सार्वजनिक बिदा, आउँदा मुख्य चाडपर्व र BS ↔ AD मिति रूपान्तरण नेपाली, अंग्रेजी वा पोर्चुगिज भाषामा हेर्नुहोस्।',
+      cardTitle: 'मिति रूपान्तरण (BS ↔ AD)',
       rangeNote: '१९७५–२०९९ बि.सं. · १९१८–२०४३ ई.सं.',
       dirBsToAdDesc: 'नेपाली बिक्रम संवत् (BS) मितिलाई अंग्रेजी ग्रेगोरियन (AD) मितिमा रूपान्तरण गर्नुहोस्।',
       dirAdToBsDesc: 'अंग्रेजी ग्रेगोरियन (AD) मितिलाई नेपाली बिक्रम संवत् (BS) मितिमा रूपान्तरण गर्नुहोस्।',
@@ -137,8 +138,8 @@
       bsDayLabel: 'गते (BS)',
       adDateLabel: 'ग्रेगोरियन मिति (AD)',
       manualLabel: 'वा मिति लेख्नुहोस् (YYYY-MM-DD)',
-      placeholderBs: 'YYYY-MM-DD (जस्तै: 2081-01-15 वा २०८१-०१-१५)',
-      placeholderAd: 'YYYY-MM-DD (जस्तै: 2024-04-27)',
+      placeholderBs: 'YYYY-MM-DD (जस्तै: २०८३-०७-०४ वा 2083-07-04)',
+      placeholderAd: 'YYYY-MM-DD (जस्तै: 2026-10-21)',
       selectPlaceholderYear: 'वर्ष',
       selectPlaceholderMonth: 'महिना',
       selectPlaceholderDay: 'गते',
@@ -147,22 +148,23 @@
       clearBtn: 'खाली गर्नुहोस्',
       copyBtn: 'मिति कपी गर्नुहोस्',
       copiedBtn: 'कपी भयो!',
+      showInCalBtn: 'पात्रोमा यो महिना हेर्नुहोस् →',
       copiedMsg: 'रूपान्तरित मिति क्लिपबोर्डमा कपी गरियो।',
       copyFailedMsg: 'क्लिपबोर्ड अनुमति मिलेन। कृपया माथिको मिति म्यानुअल रूपमा कपी गर्नुहोस्।',
-      todayBannerLabel: 'आजको मिति',
+      todayBannerLabel: 'नेपालमा आजको मिति',
       bsTag: 'बि.सं.',
       adTag: 'ई.सं.',
       resultTitle: 'रूपान्तरित मिति',
       resultPromptMain: 'मिति छान्नुहोस् र रूपान्तरण गर्नुहोस् थिच्नुहोस्',
-      resultPromptSub: 'सही बिक्रम संवत् ↔ ग्रेगोरियन मिति रूपान्तरण तयार छ।',
+      resultPromptSub: 'पात्रोको कुनै पनि दिन क्लिक गर्नुहोस् वा मिति लेखेर रूपान्तरण गर्नुहोस्।',
       sourceLabel: 'छानिएको मिति',
-      numericLabel: 'संख्यात्मक मिति',
-      bsMonthDaysMeta: '{year} {month} महिनामा {days} दिन छन्',
+      numericLabel: 'ISO',
+      bsMonthDaysMeta: '{year} {month} महिनामा {days} दिन',
       adLeapMeta: 'अधिक वर्ष / Leap Year ({year})',
-      disclaimerTitle: 'सामान्य मिति रूपान्तरण सूचना',
+      disclaimerTitle: 'पात्रो स्रोत, शुद्धता र आधिकारिक सूचना',
       disclaimerText:
-        'यो नेपाली मिति रूपान्तरण उपकरणले सामान्य योजना, यात्रा र व्यक्तिगत जानकारीका लागि प्रमाणित बिक्रम संवत् पात्रो तालिका (१९७५–२०९९ बि.सं. / १९१८–२०४३ ई.सं.) प्रयोग गर्दछ। कानुनी वा आधिकारिक प्रयोजनका लागि सरकारी, दूतावास, AIMA वा एयरलाइन्स कागजातसँग मिति अवश्य रुजु गर्नुहोस्।',
-      ctaTitle: 'पोर्चुगल र नेपाल बीच यात्रा वा भिसा कागजातको योजना बनाउँदै हुनुहुन्छ?',
+        'बिक्रम संवत् ↔ ग्रेगोरियन मिति रूपान्तरण प्रमाणित अफलाइन पात्रो तालिका (१९७५–२०९९ बि.सं. / १९१८–२०४३ ई.सं.) बाट चल्दछ। चाडपर्व र बिदाको विवरण (२०८१–२०८४ बि.सं.) खुला स्रोत MIT-इजाजतपत्र प्राप्त S4NKALP Nepali Calendar API तथा पञ्चाङ्ग सन्दर्भबाट संकलन गरिएको हो। यो उपकरण नेपाल सरकारद्वारा आधिकारिक रूपमा अनुमोदित होइन; कानुनी, भिसा (AIMA), राजपत्र बिदा वा उडान मिति सम्बन्धमा आधिकारिक सूचना अवश्य रुजु गर्नुहोस्।',
+      ctaTitle: 'पोर्चुगल र नेपाल बीच यात्रा, रेमिट्यान्स वा भिसा कागजातको योजना बनाउँदै हुनुहुन्छ?',
       ctaDesc: 'लिस्बनस्थित हाम्रो टिमसँग WhatsApp मार्फत सिधै यात्रा मिति वा कागजातबारे सोधपुछ गर्नुहोस्।',
       ctaBtn: 'Smart Travel सँग सम्पर्क गर्नुहोस् ↗',
       errEmpty: 'कृपया रूपान्तरण गर्नुअघि मिति छान्नुहोस् वा लेख्नुहोस्।',
@@ -174,14 +176,14 @@
       errLibrary: 'मिति रूपान्तरण लाइब्रेरी लोड हुन सकेन। कृपया पेज रिफ्रेस गर्नुहोस्।'
     },
     pt: {
-      docTitle: 'Conversor de Datas Nepali (BS ↔ AD) | Smart Travel & Money Transfer',
+      docTitle: 'Calendário Nepalês e Conversor de Datas | नेपाली पात्रो · Smart Travel',
       breadcrumbHome: 'Início',
-      breadcrumbCurrent: 'Conversor de Datas',
-      eyebrow: 'BIKRAM SAMBAT (BS) ↔ GREGORIANO (AD)',
-      pageTitle: 'Conversor de Datas Nepali',
+      breadcrumbCurrent: 'Calendário Nepalês e Conversor',
+      eyebrow: 'CALENDÁRIO NEPALÊS E CONVERSOR · नेपाली पात्रो',
+      pageTitle: 'Calendário Nepalês e Conversor de Datas | नेपाली पात्रो',
       pageDesc:
-        'Converta datas com precisão entre o calendário nepalês Bikram Sambat (BS) e o calendário Gregoriano (AD) para viagens, vistos, agendamentos na AIMA e registos familiares.',
-      cardTitle: 'Conversor de Datas',
+        'Explore o calendário mensal Bikram Sambat (BS), feriados públicos do Nepal, próximos festivais e converta datas BS ↔ AD em Português, Inglês ou Nepalês.',
+      cardTitle: 'Conversor de Datas (BS ↔ AD)',
       rangeNote: '1975–2099 BS · 1918–2043 AD',
       dirBsToAdDesc: 'Converta uma data Bikram Sambat (BS) para o calendário Gregoriano (AD).',
       dirAdToBsDesc: 'Converta uma data Gregoriana (AD) para o calendário Bikram Sambat (BS).',
@@ -198,8 +200,8 @@
       bsDayLabel: 'Dia BS',
       adDateLabel: 'Data Gregoriana (AD)',
       manualLabel: 'Ou escreva a data (AAAA-MM-DD)',
-      placeholderBs: 'AAAA-MM-DD (ex: 2081-01-15)',
-      placeholderAd: 'AAAA-MM-DD (ex: 2024-04-27)',
+      placeholderBs: 'AAAA-MM-DD (ex: 2083-07-04)',
+      placeholderAd: 'AAAA-MM-DD (ex: 2026-10-21)',
       selectPlaceholderYear: 'Ano',
       selectPlaceholderMonth: 'Mês',
       selectPlaceholderDay: 'Dia',
@@ -208,22 +210,23 @@
       clearBtn: 'Limpar',
       copyBtn: 'Copiar Data',
       copiedBtn: 'Copiado!',
+      showInCalBtn: 'Ver Mês no Calendário →',
       copiedMsg: 'Data convertida copiada para a área de transferência.',
       copyFailedMsg: 'Não foi possível copiar automaticamente. Selecione e copie a data acima.',
-      todayBannerLabel: 'Hoje',
+      todayBannerLabel: 'Hoje no Nepal',
       bsTag: 'BS',
       adTag: 'AD',
       resultTitle: 'Data Convertida',
       resultPromptMain: 'Selecione uma data e clique em Converter',
-      resultPromptSub: 'Conversão exata entre Bikram Sambat e Gregoriano pronta.',
+      resultPromptSub: 'Clique em qualquer dia no calendário ou introduza uma data para converter.',
       sourceLabel: 'Data de Origem',
-      numericLabel: 'Formato ISO',
+      numericLabel: 'ISO',
       bsMonthDaysMeta: '{days} dias em {month} {year} BS',
       adLeapMeta: 'Ano bissexto gregoriano ({year})',
-      disclaimerTitle: 'Nota sobre Conversão Geral de Datas',
+      disclaimerTitle: 'Fonte de Dados, Precisão e Aviso Oficial',
       disclaimerText:
-        'Esta ferramenta utiliza tabelas oficiais verificadas do calendário Bikram Sambat (1975–2099 BS / 1918–2043 AD) para planeamento geral, viagens e referência pessoal. Confirme sempre as datas em documentos oficiais, governamentais, da AIMA, embaixadas ou companhias aéreas quando a exatidão tiver valor legal.',
-      ctaTitle: 'A planear viagem ou documentação entre Portugal e o Nepal?',
+        'A conversão Bikram Sambat ↔ Gregoriano funciona offline através de tabelas verificadas (1975–2099 BS / 1918–2043 AD). Os festivais e feriados (2081–2084 BS) baseiam-se no projeto aberto S4NKALP Nepali Calendar API (licença MIT) e referências Panchang do Nepal. Esta página não tem aprovação oficial do Governo do Nepal; confirme sempre prazos legais, vistos da AIMA e feriados oficiais junto das entidades competentes.',
+      ctaTitle: 'A planear viagem, remessas ou documentação entre Portugal e o Nepal?',
       ctaDesc: 'Partilhe as suas datas de viagem ou dúvidas diretamente com a nossa equipa em Lisboa via WhatsApp.',
       ctaBtn: 'Contactar Smart Travel ↗',
       errEmpty: 'Por favor, selecione ou introduza uma data antes de converter.',
@@ -280,6 +283,7 @@
     resultPrimary: document.getElementById('dcResultPrimary'),
     resultSecondary: document.getElementById('dcResultSecondary'),
     resultMeta: document.getElementById('dcResultMeta'),
+    showInCalBtn: document.getElementById('dcShowInCalBtn'),
     copyBtn: document.getElementById('dcCopyBtn'),
     copyBtnLabel: document.getElementById('dcCopyBtnLabel'),
     copyFeedback: document.getElementById('dcCopyFeedback'),
@@ -501,6 +505,7 @@
       dom.resultMeta.innerHTML = '';
       dom.resultMeta.hidden = true;
       dom.copyBtn.disabled = true;
+      if (dom.showInCalBtn) dom.showInCalBtn.hidden = true;
       hideCopyFeedback();
       return;
     }
@@ -518,7 +523,7 @@
     dom.resultSecondary.textContent = `${t.sourceLabel}: ${sourceHuman} (${formatNumForLang(sourceIso, state.lang)})`;
 
     const bsMonthName = BS_MONTHS[state.lang][bs.month - 1] || BS_MONTHS.en[bs.month - 1];
-    const pills = [
+    const items = [
       `${t.numericLabel}: ${formatNumForLang(primaryIso, state.lang)}`,
       t.bsMonthDaysMeta
         .replace('{days}', formatNumForLang(bsMonthDays, state.lang))
@@ -527,18 +532,22 @@
     ];
 
     if (isGregorianLeapYear(ad.year)) {
-      pills.push(t.adLeapMeta.replace('{year}', formatNumForLang(ad.year, state.lang)));
+      items.push(t.adLeapMeta.replace('{year}', formatNumForLang(ad.year, state.lang)));
     }
 
     dom.resultMeta.innerHTML = '';
-    pills.forEach((text) => {
+    items.forEach((text) => {
       const span = document.createElement('span');
-      span.className = 'converter-meta-pill';
+      span.className = 'converter-meta-item';
       span.textContent = text;
       dom.resultMeta.appendChild(span);
     });
     dom.resultMeta.hidden = false;
     dom.copyBtn.disabled = false;
+    if (dom.showInCalBtn) {
+      dom.showInCalBtn.textContent = t.showInCalBtn;
+      dom.showInCalBtn.hidden = false;
+    }
   };
 
   const applyTranslations = () => {
@@ -584,6 +593,7 @@
     if (dom.clearBtn) dom.clearBtn.textContent = t.clearBtn;
     if (dom.resultTitle) dom.resultTitle.textContent = t.resultTitle;
     if (dom.copyBtnLabel) dom.copyBtnLabel.textContent = t.copyBtn;
+    if (dom.showInCalBtn) dom.showInCalBtn.textContent = t.showInCalBtn;
 
     if (dom.disclaimerTitle) dom.disclaimerTitle.textContent = t.disclaimerTitle;
     if (dom.disclaimerText) dom.disclaimerText.textContent = t.disclaimerText;
@@ -660,7 +670,17 @@
     return (dom.adDateInput.value || '').trim();
   };
 
-  const validateAndConvert = (inputRaw) => {
+  const dispatchConversionEvent = (conversion) => {
+    if (!conversion) return;
+    try {
+      window.dispatchEvent(new CustomEvent('smarttravel:dc-converted', { detail: conversion }));
+    } catch (_err) {
+      // Ignore event errors in older environments
+    }
+  };
+
+  const validateAndConvert = (inputRaw, options) => {
+    const opts = options || {};
     const t = UI_COPY[state.lang];
     clearError();
     hideCopyFeedback();
@@ -677,7 +697,7 @@
 
     const parts = parseManualParts(inputRaw);
     if (!parts) {
-      const example = state.mode === 'BS_TO_AD' ? '2081-01-15' : '2024-04-27';
+      const example = state.mode === 'BS_TO_AD' ? '2083-07-04' : '2026-10-21';
       showError(t.errFormat.replace('{example}', example));
       return false;
     }
@@ -690,7 +710,7 @@
         return false;
       }
       if (month < 1 || month > 12) {
-        showError(t.errFormat.replace('{example}', '2081-01-15'));
+        showError(t.errFormat.replace('{example}', '2083-07-04'));
         return false;
       }
       const maxDays = getBsMonthLength(year, month);
@@ -724,9 +744,11 @@
           ad: adResult,
           bsIso,
           adIso,
-          bsMonthDays: maxDays
+          bsMonthDays: maxDays,
+          silentCalendar: Boolean(opts.silentCalendar)
         };
         renderResult();
+        if (!opts.silentCalendar) dispatchConversionEvent(state.lastConversion);
         return true;
       } catch (_err) {
         showError(t.errOutOfRangeBs);
@@ -770,9 +792,11 @@
         ad: adResult,
         bsIso,
         adIso,
-        bsMonthDays
+        bsMonthDays,
+        silentCalendar: Boolean(opts.silentCalendar)
       };
       renderResult();
+      if (!opts.silentCalendar) dispatchConversionEvent(state.lastConversion);
       return true;
     } catch (_err) {
       showError(t.errOutOfRangeAd);
@@ -833,7 +857,7 @@
         dom.adDateInput.value = nextInputIso;
       }
       dom.dateTextInput.value = nextInputIso;
-      validateAndConvert(nextInputIso);
+      validateAndConvert(nextInputIso, { silentCalendar: true });
     } else {
       dom.dateTextInput.value = '';
       renderResult();
@@ -889,20 +913,26 @@
     }
   };
 
+  const setLanguage = (nextLang) => {
+    if (!nextLang || !UI_COPY[nextLang] || nextLang === state.lang) return;
+    state.lang = nextLang;
+    try {
+      window.localStorage.setItem(STORAGE_LANG_KEY, nextLang);
+    } catch (_err) {
+      // Ignore storage restrictions
+    }
+    clearError();
+    applyTranslations();
+    try {
+      window.dispatchEvent(new CustomEvent('smarttravel:dc-langchange', { detail: { lang: state.lang } }));
+    } catch (_err) {
+      // Ignore
+    }
+  };
+
   // Event listeners
   dom.langButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const nextLang = btn.dataset.dcLang;
-      if (!nextLang || !UI_COPY[nextLang] || nextLang === state.lang) return;
-      state.lang = nextLang;
-      try {
-        window.localStorage.setItem(STORAGE_LANG_KEY, nextLang);
-      } catch (_err) {
-        // Ignore storage restrictions
-      }
-      clearError();
-      applyTranslations();
-    });
+    btn.addEventListener('click', () => setLanguage(btn.dataset.dcLang));
   });
 
   const handleBsDropdownChange = () => {
@@ -963,6 +993,49 @@
   dom.todayBtn.addEventListener('click', setToday);
   dom.clearBtn.addEventListener('click', clearConverter);
   dom.copyBtn.addEventListener('click', copyConvertedDate);
+
+  if (dom.showInCalBtn) {
+    dom.showInCalBtn.addEventListener('click', () => {
+      if (!state.lastConversion) return;
+      try {
+        window.dispatchEvent(
+          new CustomEvent('smarttravel:dc-jump-calendar', {
+            detail: { bsIso: state.lastConversion.bsIso, adIso: state.lastConversion.adIso }
+          })
+        );
+      } catch (_err) {
+        // Ignore
+      }
+    });
+  }
+
+  // Expose integration bridge for Nepali Calendar UI
+  window.SMART_TRAVEL_DATE_CONVERTER = {
+    BS_MIN_YEAR,
+    BS_MAX_YEAR,
+    BS_MONTHS,
+    AD_MONTHS,
+    WEEKDAYS,
+    toNepaliDigits,
+    toAsciiDigits,
+    getBsMonthLength,
+    getKathmanduTodayAd,
+    formatBsHuman,
+    formatAdHuman,
+    getLang: () => state.lang,
+    setLang: setLanguage,
+    selectFromCalendar: (bsIso, adIso) => {
+      if (state.mode === 'BS_TO_AD') {
+        syncBsDropdownsToIso(bsIso);
+        dom.dateTextInput.value = bsIso;
+        validateAndConvert(bsIso, { silentCalendar: true });
+      } else {
+        dom.adDateInput.value = adIso;
+        dom.dateTextInput.value = adIso;
+        validateAndConvert(adIso, { silentCalendar: true });
+      }
+    }
+  };
 
   // Initialize language from URL (?lang=ne|pt|en) or saved preference
   const params = new URLSearchParams(window.location.search);

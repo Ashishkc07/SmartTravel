@@ -19,6 +19,7 @@ const noCacheStaticOptions = {
 
 app.use('/css', express.static(path.join(__dirname, 'css'), noCacheStaticOptions));
 app.use('/js', express.static(path.join(__dirname, 'js'), noCacheStaticOptions));
+app.use('/data', express.static(path.join(__dirname, 'data'), noCacheStaticOptions));
 app.use('/assets', express.static(path.join(__dirname, 'assets')));
 
 app.use((req, res, next) => {
@@ -40,7 +41,7 @@ app.get(['/rates', '/rates.html'], (_req, res) => {
   res.sendFile(path.join(__dirname, 'rates.html'));
 });
 
-app.get(['/date-converter', '/date-converter.html'], (_req, res) => {
+app.get(['/date-converter', '/date-converter.html', '/calendar', '/nepali-calendar'], (_req, res) => {
   res.sendFile(path.join(__dirname, 'date-converter.html'));
 });
 

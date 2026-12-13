@@ -11,9 +11,10 @@
   const tabButtons = Array.from(document.querySelectorAll('[data-admin-tab]'));
   const ratesSection = $('ratesSection');
   const newsSection = $('newsSection');
+  const calendarSection = $('calendarSection');
 
   function setActiveTab(tabName, updateUrl = true) {
-    const active = tabName === 'news' ? 'news' : 'rates';
+    const active = tabName === 'news' ? 'news' : tabName === 'calendar' ? 'calendar' : 'rates';
     tabButtons.forEach(btn => {
       const isMatch = btn.dataset.adminTab === active;
       btn.classList.toggle('is-active', isMatch);
@@ -21,8 +22,9 @@
     });
     if (ratesSection) ratesSection.hidden = active !== 'rates';
     if (newsSection) newsSection.hidden = active !== 'news';
+    if (calendarSection) calendarSection.hidden = active !== 'calendar';
     if (updateUrl && window.history && window.history.replaceState) {
-      const nextUrl = active === 'news' ? '?tab=news' : window.location.pathname;
+      const nextUrl = active === 'rates' ? window.location.pathname : `?tab=${active}`;
       window.history.replaceState(null, '', nextUrl);
     }
   }
@@ -30,7 +32,13 @@
   window.setSmartTravelAdminTab = setActiveTab;
 
   const initialParams = new URLSearchParams(window.location.search);
-  const initialTab = initialParams.get('tab') === 'news' || window.location.hash === '#articleHeading' ? 'news' : 'rates';
+  const urlTab = initialParams.get('tab');
+  const initialTab =
+    urlTab === 'news' || window.location.hash === '#articleHeading'
+      ? 'news'
+      : urlTab === 'calendar' || window.location.hash === '#calEventHeading'
+        ? 'calendar'
+        : 'rates';
   setActiveTab(initialTab, false);
 
   tabButtons.forEach(btn => {

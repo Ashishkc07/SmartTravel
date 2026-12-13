@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102f80">
-  <title>Nepali Date Converter (BS ↔ AD) | Smart Travel &amp; Money Transfer</title>
-  <meta name="description" content="Convert Bikram Sambat (BS) and Gregorian (AD) dates accurately in English, Nepali, and Portuguese with Smart Travel &amp; Money Transfer in Lisbon.">
-  <meta property="og:title" content="Nepali Date Converter (BS ↔ AD) | Smart Travel &amp; Money Transfer">
-  <meta property="og:description" content="Accurate offline Bikram Sambat (BS) to Gregorian (AD) and AD to BS date converter supporting English, नेपाली, and Português.">
+  <title>Nepali Calendar &amp; Date Converter | नेपाली पात्रो · Smart Travel</title>
+  <meta name="description" content="Explore the interactive Nepali Calendar (नेपाली पात्रो), Nepal public holidays, upcoming festivals, and Bikram Sambat (BS) ↔ Gregorian (AD) date converter in English, Nepali, and Portuguese.">
+  <meta property="og:title" content="Nepali Calendar &amp; Date Converter | नेपाली पात्रो · Smart Travel">
+  <meta property="og:description" content="Monthly Bikram Sambat (BS) calendar, public holidays, upcoming Nepali festivals, and accurate BS ↔ AD date converter in English, नेपाली, and Português.">
   <meta property="og:site_name" content="Smart Travel &amp; Money Transfer">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nepali Date Converter (BS ↔ AD) | Smart Travel">
-  <meta name="twitter:description" content="Convert Nepali Bikram Sambat (BS) and Gregorian (AD) dates cleanly with Today, Copy, Swap, and full trilingual support.">
+  <meta name="twitter:title" content="Nepali Calendar &amp; Date Converter | नेपाली पात्रो">
+  <meta name="twitter:description" content="Explore monthly Nepali dates, public holidays, upcoming festivals (30/60/90 days), and BS ↔ AD conversion in English, नेपाली, and Português.">
   <link rel="alternate" hreflang="en" href="./date-converter.html">
   <link rel="alternate" hreflang="ne" href="./date-converter.html?lang=ne">
   <link rel="alternate" hreflang="pt" href="./date-converter.html?lang=pt">
@@ -20,16 +20,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261212a">
+  <link rel="stylesheet" href="css/style.css?v=20261212b">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Nepali Date Converter (BS ↔ AD)",
+    "name": "Nepali Calendar & Date Converter | नेपाली पात्रो",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Web",
     "inLanguage": ["en", "ne", "pt"],
-    "description": "Accurate Bikram Sambat (BS) and Gregorian (AD) calendar date converter provided by Smart Travel & Money Transfer in Lisbon, Portugal.",
+    "description": "Interactive Bikram Sambat (BS) Nepali monthly calendar, festival guide, public holidays, and BS ↔ AD date converter by Smart Travel & Money Transfer in Lisbon.",
     "provider": {
       "@type": "TravelAgency",
       "name": "Smart Travel & Money Transfer",
@@ -69,7 +69,7 @@
         <a href="index.html">Home</a>
         <a href="services.html">Services</a>
         <a href="rates.html">Rates</a>
-        <a href="date-converter.html">Date Converter</a>
+        <a href="date-converter.html" aria-current="page">Nepali Calendar</a>
         <a href="immigration.html">Immigration News</a>
         <a href="about.html">About</a>
         <a href="team.html">Team</a>
@@ -87,17 +87,17 @@
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="index.html" id="dcBreadcrumbHome">Home</a>
             <span aria-hidden="true">/</span>
-            <span id="dcBreadcrumbCurrent">Date Converter</span>
+            <span id="dcBreadcrumbCurrent">Nepali Calendar &amp; Date Converter</span>
           </nav>
-          <div class="eyebrow" id="dcEyebrow">BIKRAM SAMBAT (BS) ↔ GREGORIAN (AD)</div>
-          <h1 id="dcPageTitle">Nepali Date Converter</h1>
+          <div class="eyebrow" id="dcEyebrow">NEPALI CALENDAR &amp; DATE CONVERTER · नेपाली पात्रो</div>
+          <h1 id="dcPageTitle">Nepali Calendar &amp; Date Converter | नेपाली पात्रो</h1>
           <p id="dcPageDesc">
-            Quickly and accurately convert dates between the Nepali Bikram Sambat (BS) calendar and the international Gregorian (AD) calendar for flights, visas, AIMA appointments, and family milestones.
+            Explore the monthly Bikram Sambat (BS) calendar, public holidays, upcoming festivals in Nepal, and convert BS ↔ AD dates accurately in English, Nepali, or Portuguese.
           </p>
         </div>
 
         <div class="page-hero-actions">
-          <div class="dc-lang-switch" role="tablist" aria-label="Select converter language">
+          <div class="dc-lang-switch" role="tablist" aria-label="Select calendar and converter language">
             <button class="dc-lang-btn is-active" type="button" role="tab" aria-selected="true" data-dc-lang="en">English</button>
             <button class="dc-lang-btn" type="button" role="tab" aria-selected="false" data-dc-lang="ne">नेपाली</button>
             <button class="dc-lang-btn" type="button" role="tab" aria-selected="false" data-dc-lang="pt">Português</button>
@@ -106,8 +106,8 @@
       </div>
     </section>
 
-    <section class="converter-section" aria-labelledby="dcCardTitle">
-      <div class="container converter-shell">
+    <section class="converter-section" aria-labelledby="calSectionTitle">
+      <div class="container calendar-shell">
         <div class="converter-today-bar" aria-live="polite">
           <div class="converter-today-label">
             <span class="converter-cal-icon converter-cal-icon--sm" aria-hidden="true">
@@ -118,7 +118,7 @@
                 <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
             </span>
-            <strong id="dcTodayBannerLabel">Today</strong>
+            <strong id="dcTodayBannerLabel">Today in Nepal</strong>
           </div>
           <div class="converter-today-dates">
             <div class="converter-today-chip">
@@ -132,126 +132,217 @@
           </div>
         </div>
 
-        <div class="converter-card">
-          <div class="converter-card-head">
-            <div class="converter-title-wrap">
-              <div class="converter-cal-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4" width="18" height="18" rx="3"></rect>
-                  <line x1="16" y1="2" x2="16" y2="6"></line>
-                  <line x1="8" y1="2" x2="8" y2="6"></line>
-                  <line x1="3" y1="10" x2="21" y2="10"></line>
-                  <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path>
-                </svg>
-              </div>
+        <div class="calendar-workspace" id="nepaliCalendarApp">
+          <!-- Primary Monthly Nepali Calendar -->
+          <div class="calendar-card">
+            <div class="calendar-head">
               <div>
-                <h2 id="dcCardTitle">Date Converter</h2>
-                <p id="dcDirectionDesc">Convert a Nepali Bikram Sambat (BS) date into a Gregorian (AD) date.</p>
+                <span class="calendar-kicker" id="calSectionTitle">Monthly Nepali Calendar</span>
+                <h2 class="calendar-month-title" id="calMonthHeading">Mangsir 2083 BS</h2>
+                <p class="calendar-ad-sub" id="calAdSubHeading">Nov – Dec 2026 AD</p>
+              </div>
+              <div class="calendar-controls">
+                <button class="cal-nav-btn" id="calPrevBtn" type="button" aria-label="Previous month">←</button>
+                <select class="cal-select" id="calMonthSelect" aria-label="BS Month"></select>
+                <select class="cal-select cal-select-year" id="calYearSelect" aria-label="BS Year"></select>
+                <button class="cal-nav-btn" id="calNextBtn" type="button" aria-label="Next month">→</button>
+                <button class="cal-today-btn" id="calTodayJumpBtn" type="button">Today</button>
               </div>
             </div>
-            <span class="converter-range-note" id="dcRangeNote">1975–2099 BS · 1918–2043 AD</span>
+
+            <div class="cal-status-banner" id="calStatusBanner" role="status" aria-live="polite" hidden>
+              <span id="calStatusText"></span>
+              <button class="cal-retry-btn" id="calRetryBtn" type="button" hidden>Retry</button>
+            </div>
+
+            <div class="cal-weekdays" id="calWeekdaysRow" aria-hidden="true"></div>
+            <div class="cal-grid" id="calGrid" role="grid" aria-label="Nepali monthly calendar grid"></div>
+
+            <div class="cal-legend" id="calLegend" aria-label="Calendar colour and symbol guide">
+              <span class="cal-legend-item"><i class="cal-dot is-today"></i><span data-legend="today">Today</span></span>
+              <span class="cal-legend-item"><i class="cal-dot is-sat"></i><span data-legend="saturday">Saturday (Weekly Holiday)</span></span>
+              <span class="cal-legend-item"><i class="cal-dot is-holiday"></i><span data-legend="holiday">Public Holiday</span></span>
+              <span class="cal-legend-item"><i class="cal-dot is-festival"></i><span data-legend="festival">Festival / Regional Holiday</span></span>
+              <span class="cal-legend-item"><i class="cal-dot is-provisional"></i><span data-legend="provisional">Provisional / Community</span></span>
+            </div>
           </div>
 
-          <div class="converter-direction-bar">
-            <div class="converter-dir-box is-source">
-              <span id="dcFromTag">From</span>
-              <strong id="dcFromLabel">Bikram Sambat (BS)</strong>
-            </div>
-            <button class="swap-route-btn converter-swap-btn" id="dcSwapBtn" type="button" aria-label="Swap conversion direction">⇄</button>
-            <div class="converter-dir-box is-target">
-              <span id="dcToTag">To</span>
-              <strong id="dcToLabel">Gregorian (AD)</strong>
-            </div>
-          </div>
-
-          <form class="converter-form" id="dcForm" novalidate>
-            <div class="converter-input-group">
-              <div class="converter-label-row">
-                <label class="converter-main-label" id="dcSelectLabel" for="dcBsYearSelect">Select Date</label>
-                <span class="converter-helper" id="dcPickerHint">Pick year, month &amp; day or enter YYYY-MM-DD</span>
+          <!-- Right Sidebar: Day Details Inspector + Integrated Date Converter -->
+          <div class="calendar-side-stack">
+            <aside class="calendar-detail-card" id="calInspector" aria-labelledby="calDetailSectionTitle" aria-live="polite">
+              <div class="cal-detail-head">
+                <span class="calendar-kicker" id="calDetailSectionTitle">Selected Date Details</span>
+                <div class="cal-detail-badges" id="calDetailBadges" hidden></div>
               </div>
 
-              <div class="converter-bs-picker" id="dcBsPicker">
-                <div class="field">
-                  <label for="dcBsYearSelect" id="dcBsYearLabel">BS Year</label>
-                  <select id="dcBsYearSelect"></select>
-                </div>
-                <div class="field">
-                  <label for="dcBsMonthSelect" id="dcBsMonthLabel">BS Month</label>
-                  <select id="dcBsMonthSelect"></select>
-                </div>
-                <div class="field">
-                  <label for="dcBsDaySelect" id="dcBsDayLabel">BS Day</label>
-                  <select id="dcBsDaySelect"></select>
+              <div class="cal-detail-datebox">
+                <div class="cal-detail-bs" id="calDetailBsDate">—</div>
+                <div class="cal-detail-ad" id="calDetailAdDate">—</div>
+                <div class="cal-detail-meta">
+                  <span id="calDetailWeekday">—</span>
+                  <span id="calDetailTithi" hidden></span>
                 </div>
               </div>
 
-              <div class="converter-ad-picker" id="dcAdPicker" hidden>
-                <div class="field">
-                  <label for="dcAdDateInput" id="dcAdDateLabel">Gregorian Date (AD)</label>
-                  <input id="dcAdDateInput" type="date" min="1918-04-13" max="2043-04-13">
+              <div class="cal-detail-events" id="calDetailEventsList"></div>
+              <p class="cal-detail-sync-hint" id="calDetailHint">Synced automatically with the Date Converter.</p>
+            </aside>
+
+            <div class="converter-card converter-card--integrated">
+              <div class="converter-card-head">
+                <div class="converter-title-wrap">
+                  <div class="converter-cal-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                      <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 id="dcCardTitle">Date Converter (BS ↔ AD)</h2>
+                    <p id="dcDirectionDesc">Convert a Nepali Bikram Sambat (BS) date into a Gregorian (AD) date.</p>
+                  </div>
+                </div>
+                <span class="converter-range-note" id="dcRangeNote">1975–2099 BS · 1918–2043 AD</span>
+              </div>
+
+              <div class="converter-direction-bar">
+                <div class="converter-dir-box is-source">
+                  <span id="dcFromTag">From</span>
+                  <strong id="dcFromLabel">Bikram Sambat (BS)</strong>
+                </div>
+                <button class="swap-route-btn converter-swap-btn" id="dcSwapBtn" type="button" aria-label="Swap conversion direction">⇄</button>
+                <div class="converter-dir-box is-target">
+                  <span id="dcToTag">To</span>
+                  <strong id="dcToLabel">Gregorian (AD)</strong>
                 </div>
               </div>
 
-              <div class="field converter-manual-field">
-                <label for="dcDateTextInput" id="dcManualLabel">Or type date (YYYY-MM-DD)</label>
-                <input
-                  id="dcDateTextInput"
-                  type="text"
-                  inputmode="text"
-                  autocomplete="off"
-                  placeholder="YYYY-MM-DD (e.g. 2081-01-15)"
-                >
+              <form class="converter-form" id="dcForm" novalidate>
+                <div class="converter-input-group">
+                  <div class="converter-label-row">
+                    <label class="converter-main-label" id="dcSelectLabel" for="dcBsYearSelect">Select Date</label>
+                    <span class="converter-helper" id="dcPickerHint">Pick year, month &amp; day or enter YYYY-MM-DD</span>
+                  </div>
+
+                  <div class="converter-bs-picker" id="dcBsPicker">
+                    <div class="field">
+                      <label for="dcBsYearSelect" id="dcBsYearLabel">BS Year</label>
+                      <select id="dcBsYearSelect"></select>
+                    </div>
+                    <div class="field">
+                      <label for="dcBsMonthSelect" id="dcBsMonthLabel">BS Month</label>
+                      <select id="dcBsMonthSelect"></select>
+                    </div>
+                    <div class="field">
+                      <label for="dcBsDaySelect" id="dcBsDayLabel">BS Day</label>
+                      <select id="dcBsDaySelect"></select>
+                    </div>
+                  </div>
+
+                  <div class="converter-ad-picker" id="dcAdPicker" hidden>
+                    <div class="field">
+                      <label for="dcAdDateInput" id="dcAdDateLabel">Gregorian Date (AD)</label>
+                      <input id="dcAdDateInput" type="date" min="1918-04-13" max="2043-04-13">
+                    </div>
+                  </div>
+
+                  <div class="field converter-manual-field">
+                    <label for="dcDateTextInput" id="dcManualLabel">Or type date (YYYY-MM-DD)</label>
+                    <input
+                      id="dcDateTextInput"
+                      type="text"
+                      inputmode="text"
+                      autocomplete="off"
+                      placeholder="YYYY-MM-DD (e.g. 2083-07-04)"
+                    >
+                  </div>
+                </div>
+
+                <div class="converter-actions">
+                  <button class="btn btn-primary" id="dcConvertBtn" type="submit">Convert</button>
+                  <button class="btn btn-navy" id="dcTodayBtn" type="button">Today</button>
+                  <button class="btn btn-ghost-dark" id="dcClearBtn" type="button">Clear</button>
+                </div>
+
+                <div class="converter-error" id="dcErrorBox" role="alert" hidden></div>
+              </form>
+
+              <div class="converter-result" id="dcResultCard" aria-live="polite">
+                <div class="converter-result-head">
+                  <div class="converter-result-label-wrap">
+                    <span class="converter-cal-icon converter-cal-icon--result" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                      </svg>
+                    </span>
+                    <span class="converter-result-label" id="dcResultTitle">Converted Date</span>
+                  </div>
+                  <button class="btn btn-ghost-dark converter-copy-btn" id="dcCopyBtn" type="button" disabled>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span id="dcCopyBtnLabel">Copy Date</span>
+                  </button>
+                </div>
+
+                <div class="converter-result-body">
+                  <div class="converter-result-main" id="dcResultPrimary">Select a date and click Convert</div>
+                  <div class="converter-result-sub" id="dcResultSecondary">Click any day on the calendar or enter a date to convert.</div>
+                  <div class="converter-result-meta" id="dcResultMeta" hidden></div>
+                  <button class="cal-jump-inline-btn" id="dcShowInCalBtn" type="button" hidden>Show Month in Calendar →</button>
+                  <div class="converter-copy-feedback" id="dcCopyFeedback" role="status" aria-live="polite" hidden></div>
+                </div>
               </div>
-            </div>
-
-            <div class="converter-actions">
-              <button class="btn btn-primary" id="dcConvertBtn" type="submit">Convert</button>
-              <button class="btn btn-navy" id="dcTodayBtn" type="button">Today</button>
-              <button class="btn btn-ghost-dark" id="dcClearBtn" type="button">Clear</button>
-            </div>
-
-            <div class="converter-error" id="dcErrorBox" role="alert" hidden></div>
-          </form>
-
-          <div class="converter-result" id="dcResultCard" aria-live="polite">
-            <div class="converter-result-head">
-              <div class="converter-result-label-wrap">
-                <span class="converter-cal-icon converter-cal-icon--result" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="18" rx="3"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
-                </span>
-                <span class="converter-result-label" id="dcResultTitle">Converted Date</span>
-              </div>
-              <button class="btn btn-ghost-dark converter-copy-btn" id="dcCopyBtn" type="button" disabled>
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <span id="dcCopyBtnLabel">Copy Date</span>
-              </button>
-            </div>
-
-            <div class="converter-result-body">
-              <div class="converter-result-main" id="dcResultPrimary">Select a date and click Convert</div>
-              <div class="converter-result-sub" id="dcResultSecondary">Accurate Bikram Sambat ↔ Gregorian conversion ready.</div>
-              <div class="converter-result-meta" id="dcResultMeta" hidden></div>
-              <div class="converter-copy-feedback" id="dcCopyFeedback" role="status" aria-live="polite" hidden></div>
             </div>
           </div>
         </div>
 
-        <aside class="converter-note-card" aria-labelledby="dcDisclaimerTitle">
+        <!-- Upcoming Festivals & Public Holidays -->
+        <section class="upcoming-section" id="upcomingSection" aria-labelledby="upcomingHeading">
+          <div class="upcoming-head">
+            <div>
+              <h2 id="upcomingHeading">Upcoming Festivals &amp; Holidays</h2>
+              <p id="upcomingSub">Browse upcoming Nepali celebrations, public holidays, and community events starting from Today in Nepal.</p>
+            </div>
+            <div class="upcoming-controls">
+              <div class="upcoming-filter-group" role="group" aria-label="Upcoming days timeframe">
+                <button class="upcoming-filter-btn is-active" type="button" data-upcoming-days="30" aria-pressed="true">Next 30 Days</button>
+                <button class="upcoming-filter-btn" type="button" data-upcoming-days="60" aria-pressed="false">Next 60 Days</button>
+                <button class="upcoming-filter-btn" type="button" data-upcoming-days="90" aria-pressed="false">Next 90 Days</button>
+              </div>
+              <div class="upcoming-filter-group" role="group" aria-label="Upcoming event categories">
+                <button class="upcoming-filter-btn is-active" type="button" data-upcoming-cat="all" aria-pressed="true">All Events</button>
+                <button class="upcoming-filter-btn" type="button" data-upcoming-cat="public_holiday" aria-pressed="false">Public Holidays</button>
+                <button class="upcoming-filter-btn" type="button" data-upcoming-cat="observance" aria-pressed="false">Festivals &amp; Observances</button>
+                <button class="upcoming-filter-btn" type="button" data-upcoming-cat="community" aria-pressed="false">Community Events</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="upcoming-grid" id="upcomingList"></div>
+        </section>
+
+        <!-- Data Attribution, Last Updated & Non-Government Disclaimer -->
+        <aside class="converter-note-card" id="calDisclaimerCard" aria-labelledby="dcDisclaimerTitle">
           <div class="converter-note-icon" aria-hidden="true">ℹ</div>
           <div>
-            <h3 id="dcDisclaimerTitle">General Date Conversion Notice</h3>
+            <h3 id="dcDisclaimerTitle">Calendar Source, Accuracy &amp; Official Notice</h3>
             <p id="dcDisclaimerText">
-              This Nepali Date Converter uses verified Bikram Sambat calendar lookup tables (1975–2099 BS / 1918–2043 AD) for general planning, travel, and personal reference. Please verify dates against official government, embassy, AIMA, or airline documents when accuracy is legally important.
+              Bikram Sambat ↔ Gregorian conversion runs offline from verified calendar tables (1975–2099 BS / 1918–2043 AD). Festival and holiday data (2081–2084 BS) is compiled from the open-source MIT-licensed S4NKALP Nepali Calendar API and Nepal Panchang references, with optional community announcements posted by Smart Travel. This tool is provided for general planning only and is not officially endorsed by the Government of Nepal; please verify legal deadlines, visas, and official holidays against Nepal Gazette, AIMA, embassy, or airline notices.
             </p>
+            <div class="cal-attribution-row">
+              <span id="calMetaScope">Verified dataset (2081–2083 BS Gazette &amp; Panchang)</span>
+              <span id="calMetaUpdated">Last updated: 2026-12-12</span>
+              <span id="calMetaSource">Dataset: S4NKALP Nepali Calendar API (MIT) &amp; Nepal Panchang</span>
+              <span id="calMetaUnofficial">Informational reference · Not officially endorsed by the Government of Nepal</span>
+            </div>
           </div>
         </aside>
       </div>
@@ -261,7 +352,7 @@
       <div class="container">
         <div class="ctabox">
           <div>
-            <h2 id="dcCtaTitle">Planning travel or visa paperwork between Portugal and Nepal?</h2>
+            <h2 id="dcCtaTitle">Planning travel, remittance, or visa paperwork between Portugal and Nepal?</h2>
             <p id="dcCtaDesc">Share your travel dates or document questions directly with our Lisbon desk on WhatsApp.</p>
           </div>
           <a class="btn btn-primary" id="dcCtaBtn" href="contact.html">Contact Smart Travel ↗</a>
@@ -289,7 +380,7 @@
         <a href="index.html">Home</a>
         <a href="services.html">Services</a>
         <a href="rates.html">Exchange Rates</a>
-        <a href="date-converter.html">Date Converter</a>
+        <a href="date-converter.html">Nepali Calendar &amp; Converter</a>
         <a href="immigration.html">Immigration News</a>
         <a href="about.html">About Smart Travel</a>
         <a href="team.html">Team &amp; Leadership</a>
@@ -319,8 +410,11 @@
     <button class="floating-action back-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
   </div>
 
-  <script src="js/lib/nepali-date-converter.js?v=20261212a" defer></script>
-  <script src="js/date-converter.js?v=20261212a" defer></script>
-  <script src="js/script.js?v=20261212a" defer></script>
+  <script src="js/lib/nepali-date-converter.js?v=20261212b" defer></script>
+  <script src="js/supabase-config.js?v=20261212b" defer></script>
+  <script src="js/calendar-festivals.js?v=20261212b" defer></script>
+  <script src="js/date-converter.js?v=20261212b" defer></script>
+  <script src="js/nepali-calendar.js?v=20261212b" defer></script>
+  <script src="js/script.js?v=20261212b" defer></script>
 </body>
 </html>

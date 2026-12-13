@@ -1,0 +1,36 @@
+{
+  "lastUpdated": "2026-12-12",
+  "years": [
+    {
+      "year": 2081,
+      "adSpan": "2024–2025",
+      "verificationScope": "gazette_panchang",
+      "events": 199
+    },
+    {
+      "year": 2082,
+      "adSpan": "2025–2026",
+      "verificationScope": "gazette_panchang",
+      "events": 197
+    },
+    {
+      "year": 2083,
+      "adSpan": "2026–2027",
+      "verificationScope": "gazette_panchang",
+      "events": 194
+    },
+    {
+      "year": 2084,
+      "adSpan": "2027–2028",
+      "verificationScope": "provisional_panchang",
+      "events": 36
+    }
+  ],
+  "source": {
+    "name": "S4NKALP Nepali Calendar API & Nepal Panchang Reference",
+    "url": "https://github.com/S4NKALP/nepali-calendar-api",
+    "license": "MIT",
+    "referenceUrl": "https://moha.gov.np/",
+    "officialDisclaimer": "Informational calendar & holiday reference compiled from open MIT calendar data and Nepal Panchang records. Not officially endorsed by the Government of Nepal."
+  }
+}
