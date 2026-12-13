@@ -10,6 +10,7 @@
     "lint": "node --check server.js"
   },
   "dependencies": {
+    "@remotemerge/nepali-date-converter": "^1.2.7",
     "express": "^4.21.2"
   }
 }

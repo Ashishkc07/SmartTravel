@@ -40,6 +40,10 @@ app.get(['/rates', '/rates.html'], (_req, res) => {
   res.sendFile(path.join(__dirname, 'rates.html'));
 });
 
+app.get(['/date-converter', '/date-converter.html'], (_req, res) => {
+  res.sendFile(path.join(__dirname, 'date-converter.html'));
+});
+
 app.get(['/about', '/about.html'], (_req, res) => {
   res.sendFile(path.join(__dirname, 'about.html'));
 });

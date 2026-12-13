@@ -86,7 +86,7 @@
 
   // Staggered scroll reveal using IntersectionObserver
   const revealSelectors =
-    '.sectionhead, .flight-panel, .gateway-card, .review-card, .booking-faq-wrap, .highlight-box, .servicecard, .aboutcopy, .aboutart, .milestone-card, .step, .leadership-card, .contactintro, .contactlink, .formbox, .ctabox, .rates-estimator, .rates-panel, .office-location, .immigration-promo-inner';
+    '.sectionhead, .flight-panel, .gateway-card, .review-card, .booking-faq-wrap, .highlight-box, .servicecard, .aboutcopy, .aboutart, .milestone-card, .step, .leadership-card, .contactintro, .contactlink, .formbox, .ctabox, .rates-estimator, .rates-panel, .office-location, .immigration-promo-inner, .converter-today-bar, .converter-card, .converter-promo-card';
   const revealItems = [...document.querySelectorAll(revealSelectors)];
 
   if (revealItems.length && 'IntersectionObserver' in window && !prefersReducedMotion) {

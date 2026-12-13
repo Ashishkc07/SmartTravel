@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102f80">
+  <title>Nepali Date Converter (BS ↔ AD) | Smart Travel &amp; Money Transfer</title>
+  <meta name="description" content="Convert Bikram Sambat (BS) and Gregorian (AD) dates accurately in English, Nepali, and Portuguese with Smart Travel &amp; Money Transfer in Lisbon.">
+  <meta property="og:title" content="Nepali Date Converter (BS ↔ AD) | Smart Travel &amp; Money Transfer">
+  <meta property="og:description" content="Accurate offline Bikram Sambat (BS) to Gregorian (AD) and AD to BS date converter supporting English, नेपाली, and Português.">
+  <meta property="og:site_name" content="Smart Travel &amp; Money Transfer">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nepali Date Converter (BS ↔ AD) | Smart Travel">
+  <meta name="twitter:description" content="Convert Nepali Bikram Sambat (BS) and Gregorian (AD) dates cleanly with Today, Copy, Swap, and full trilingual support.">
+  <link rel="alternate" hreflang="en" href="./date-converter.html">
+  <link rel="alternate" hreflang="ne" href="./date-converter.html?lang=ne">
+  <link rel="alternate" hreflang="pt" href="./date-converter.html?lang=pt">
+  <link rel="alternate" hreflang="x-default" href="./date-converter.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261212a">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Nepali Date Converter (BS ↔ AD)",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "inLanguage": ["en", "ne", "pt"],
+    "description": "Accurate Bikram Sambat (BS) and Gregorian (AD) calendar date converter provided by Smart Travel & Money Transfer in Lisbon, Portugal.",
+    "provider": {
+      "@type": "TravelAgency",
+      "name": "Smart Travel & Money Transfer",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "R. do Arco da Graça 35",
+        "postalCode": "1150-049",
+        "addressLocality": "Lisboa",
+        "addressCountry": "PT"
+      }
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div><strong>SMART TRAVELS &amp; MONEY TRANSFER</strong> | Fly world with us</div>
+      <div class="topbar-right">
+        <span>WhatsApp: <a href="https://wa.me/351920100670" target="_blank" rel="noopener">+351 920 100 670</a> / <a href="https://wa.me/351920050017" target="_blank" rel="noopener">+351 920 050 017</a></span>
+        <a class="topbar-admin" href="admin/">Admin Panel ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container navinner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Smart Travel &amp; Money Transfer Logo" width="60" height="60">
+        <div class="brandtext">
+          <b>SMART TRAVEL</b>
+          <span>&amp; MONEY TRANSFER</span>
+        </div>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <nav class="navlinks" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="rates.html">Rates</a>
+        <a href="date-converter.html">Date Converter</a>
+        <a href="immigration.html">Immigration News</a>
+        <a href="about.html">About</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btn-primary" href="contact.html">Enquire ↗</a>
+      </nav>
+    </div>
+    <div class="nav-progress" id="navProgress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div class="page-hero-copy">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" id="dcBreadcrumbHome">Home</a>
+            <span aria-hidden="true">/</span>
+            <span id="dcBreadcrumbCurrent">Date Converter</span>
+          </nav>
+          <div class="eyebrow" id="dcEyebrow">BIKRAM SAMBAT (BS) ↔ GREGORIAN (AD)</div>
+          <h1 id="dcPageTitle">Nepali Date Converter</h1>
+          <p id="dcPageDesc">
+            Quickly and accurately convert dates between the Nepali Bikram Sambat (BS) calendar and the international Gregorian (AD) calendar for flights, visas, AIMA appointments, and family milestones.
+          </p>
+        </div>
+
+        <div class="page-hero-actions">
+          <div class="dc-lang-switch" role="tablist" aria-label="Select converter language">
+            <button class="dc-lang-btn is-active" type="button" role="tab" aria-selected="true" data-dc-lang="en">English</button>
+            <button class="dc-lang-btn" type="button" role="tab" aria-selected="false" data-dc-lang="ne">नेपाली</button>
+            <button class="dc-lang-btn" type="button" role="tab" aria-selected="false" data-dc-lang="pt">Português</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="converter-section" aria-labelledby="dcCardTitle">
+      <div class="container converter-shell">
+        <div class="converter-today-bar" aria-live="polite">
+          <div class="converter-today-label">
+            <span class="converter-cal-icon converter-cal-icon--sm" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </span>
+            <strong id="dcTodayBannerLabel">Today</strong>
+          </div>
+          <div class="converter-today-dates">
+            <div class="converter-today-chip">
+              <span id="dcTodayBsTag">BS</span>
+              <strong id="dcTodayBsValue">—</strong>
+            </div>
+            <div class="converter-today-chip">
+              <span id="dcTodayAdTag">AD</span>
+              <strong id="dcTodayAdValue">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="converter-card">
+          <div class="converter-card-head">
+            <div class="converter-title-wrap">
+              <div class="converter-cal-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                  <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path>
+                </svg>
+              </div>
+              <div>
+                <h2 id="dcCardTitle">Date Converter</h2>
+                <p id="dcDirectionDesc">Convert a Nepali Bikram Sambat (BS) date into a Gregorian (AD) date.</p>
+              </div>
+            </div>
+            <span class="converter-range-note" id="dcRangeNote">1975–2099 BS · 1918–2043 AD</span>
+          </div>
+
+          <div class="converter-direction-bar">
+            <div class="converter-dir-box is-source">
+              <span id="dcFromTag">From</span>
+              <strong id="dcFromLabel">Bikram Sambat (BS)</strong>
+            </div>
+            <button class="swap-route-btn converter-swap-btn" id="dcSwapBtn" type="button" aria-label="Swap conversion direction">⇄</button>
+            <div class="converter-dir-box is-target">
+              <span id="dcToTag">To</span>
+              <strong id="dcToLabel">Gregorian (AD)</strong>
+            </div>
+          </div>
+
+          <form class="converter-form" id="dcForm" novalidate>
+            <div class="converter-input-group">
+              <div class="converter-label-row">
+                <label class="converter-main-label" id="dcSelectLabel" for="dcBsYearSelect">Select Date</label>
+                <span class="converter-helper" id="dcPickerHint">Pick year, month &amp; day or enter YYYY-MM-DD</span>
+              </div>
+
+              <div class="converter-bs-picker" id="dcBsPicker">
+                <div class="field">
+                  <label for="dcBsYearSelect" id="dcBsYearLabel">BS Year</label>
+                  <select id="dcBsYearSelect"></select>
+                </div>
+                <div class="field">
+                  <label for="dcBsMonthSelect" id="dcBsMonthLabel">BS Month</label>
+                  <select id="dcBsMonthSelect"></select>
+                </div>
+                <div class="field">
+                  <label for="dcBsDaySelect" id="dcBsDayLabel">BS Day</label>
+                  <select id="dcBsDaySelect"></select>
+                </div>
+              </div>
+
+              <div class="converter-ad-picker" id="dcAdPicker" hidden>
+                <div class="field">
+                  <label for="dcAdDateInput" id="dcAdDateLabel">Gregorian Date (AD)</label>
+                  <input id="dcAdDateInput" type="date" min="1918-04-13" max="2043-04-13">
+                </div>
+              </div>
+
+              <div class="field converter-manual-field">
+                <label for="dcDateTextInput" id="dcManualLabel">Or type date (YYYY-MM-DD)</label>
+                <input
+                  id="dcDateTextInput"
+                  type="text"
+                  inputmode="text"
+                  autocomplete="off"
+                  placeholder="YYYY-MM-DD (e.g. 2081-01-15)"
+                >
+              </div>
+            </div>
+
+            <div class="converter-actions">
+              <button class="btn btn-primary" id="dcConvertBtn" type="submit">Convert</button>
+              <button class="btn btn-navy" id="dcTodayBtn" type="button">Today</button>
+              <button class="btn btn-ghost-dark" id="dcClearBtn" type="button">Clear</button>
+            </div>
+
+            <div class="converter-error" id="dcErrorBox" role="alert" hidden></div>
+          </form>
+
+          <div class="converter-result" id="dcResultCard" aria-live="polite">
+            <div class="converter-result-head">
+              <div class="converter-result-label-wrap">
+                <span class="converter-cal-icon converter-cal-icon--result" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </span>
+                <span class="converter-result-label" id="dcResultTitle">Converted Date</span>
+              </div>
+              <button class="btn btn-ghost-dark converter-copy-btn" id="dcCopyBtn" type="button" disabled>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="dcCopyBtnLabel">Copy Date</span>
+              </button>
+            </div>
+
+            <div class="converter-result-body">
+              <div class="converter-result-main" id="dcResultPrimary">Select a date and click Convert</div>
+              <div class="converter-result-sub" id="dcResultSecondary">Accurate Bikram Sambat ↔ Gregorian conversion ready.</div>
+              <div class="converter-result-meta" id="dcResultMeta" hidden></div>
+              <div class="converter-copy-feedback" id="dcCopyFeedback" role="status" aria-live="polite" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="converter-note-card" aria-labelledby="dcDisclaimerTitle">
+          <div class="converter-note-icon" aria-hidden="true">ℹ</div>
+          <div>
+            <h3 id="dcDisclaimerTitle">General Date Conversion Notice</h3>
+            <p id="dcDisclaimerText">
+              This Nepali Date Converter uses verified Bikram Sambat calendar lookup tables (1975–2099 BS / 1918–2043 AD) for general planning, travel, and personal reference. Please verify dates against official government, embassy, AIMA, or airline documents when accuracy is legally important.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="ctabox">
+          <div>
+            <h2 id="dcCtaTitle">Planning travel or visa paperwork between Portugal and Nepal?</h2>
+            <p id="dcCtaDesc">Share your travel dates or document questions directly with our Lisbon desk on WhatsApp.</p>
+          </div>
+          <a class="btn btn-primary" id="dcCtaBtn" href="contact.html">Contact Smart Travel ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footergrid">
+      <div>
+        <div class="footerbrand">
+          <img src="assets/logo.png" alt="Smart Travel logo" width="64" height="64">
+          <div>
+            <b>SMART TRAVEL</b>
+            <span>&amp; MONEY TRANSFER</span>
+          </div>
+        </div>
+        <p class="footerdesc">
+          Worldwide flight booking, visa support, international money transfers, immigration updates, and creative studio services in Lisbon, Portugal.
+        </p>
+      </div>
+      <div class="footercol">
+        <h4>QUICK LINKS</h4>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="rates.html">Exchange Rates</a>
+        <a href="date-converter.html">Date Converter</a>
+        <a href="immigration.html">Immigration News</a>
+        <a href="about.html">About Smart Travel</a>
+        <a href="team.html">Team &amp; Leadership</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="admin/">Admin Panel</a>
+      </div>
+      <div class="footercol">
+        <h4>GET IN TOUCH</h4>
+        <a href="https://www.facebook.com/smrattravelandmoneytransfer" target="_blank" rel="noopener">Facebook Page ↗</a>
+        <a href="https://wa.me/351920100670" target="_blank" rel="noopener">WhatsApp: +351 920 100 670</a>
+        <a href="https://wa.me/351920050017" target="_blank" rel="noopener">Creative Studio: +351 920 050 017</a>
+        <p class="footer-address">R. do Arco da Graça 35, 1150-049 Lisboa, Portugal</p>
+        <a href="mailto:importancianotoria@gmail.com">importancianotoria@gmail.com</a>
+      </div>
+    </div>
+    <div class="container copyright">
+      <span>© <span id="year">2026</span> Smart Travel &amp; Money Transfer · All rights reserved.</span>
+      <span>Lisbon, Portugal · Fly world with us</span>
+    </div>
+    <p class="disclaimer">
+      Travel bookings, visa support, and money transfer requests are confirmed individually based on route availability, exchange rates, transfer fees, destination rules, and identification checks.
+    </p>
+  </footer>
+
+  <div class="floating-actions">
+    <a class="floating-action whatsapp-float" href="https://wa.me/351920100670" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+    <button class="floating-action back-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+  </div>
+
+  <script src="js/lib/nepali-date-converter.js?v=20261212a" defer></script>
+  <script src="js/date-converter.js?v=20261212a" defer></script>
+  <script src="js/script.js?v=20261212a" defer></script>
+</body>
+</html>
